@@ -7,5 +7,5 @@ window.APP_CONFIG = {
   messagingSenderId: "424305548905",
   appId: "1:424305548905:web:fded8f01c01c609ea94cf8",
   // Fraud Defense (reCAPTCHA Enterprise) web key for App Check (public). Empty = App Check off.
-  recaptchaSiteKey: ""
+  recaptchaSiteKey: "6LcD20suAAAAALXsMx9jyl40sUk_16b4COcLXmPX"
 };
