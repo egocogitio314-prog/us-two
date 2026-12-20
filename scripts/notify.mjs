@@ -88,6 +88,11 @@ if (hour >= 9 && remindedOn !== todayStr) {
   if (ms && [0, 1, 7].includes(ms.days)) {
     msgs.push({ kind: 'date', title: ms.days === 0 ? `Happy ${ms.title.toLowerCase()}!` : `${when(ms.days)}: ${ms.title}`, body: ms.days === 0 ? 'Open Us two to celebrate' : 'A little milestone is coming', link: SITE + '#dates' });
   }
+  const jar = (await db.collection('jar').get()).docs.map(d => d.data());
+  for (const j of jar) {
+    if (j.openedAt || j.kind !== 'On a date' || j.on !== todayStr || !j.by) continue;
+    msgs.push({ except: j.by, kind: 'jar', title: `A note from ${nameOf(j.by)} opens today 🫙`, body: 'Open the love jar in Us two', link: SITE + '#notes' });
+  }
   const plans = (await db.collection('plans').get()).docs.map(d => d.data());
   for (const p of plans) {
     const d = parse(p.date); if (p.done || !d) continue;

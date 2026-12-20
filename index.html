@@ -203,6 +203,66 @@ form .acts{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom));back
 .gate p{margin:0;text-align:center;color:var(--soft)}
 .gate .cats{display:flex;justify-content:center;gap:4px}.gate .cats .ava{width:64px;height:64px;animation:hop 1.2s infinite}.gate .cats .ava+.ava{animation-delay:.3s}
 .out{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:13px;min-height:44px;display:block;margin:0 auto}
+
+/* v6: photo calendar, question of the day, love jar */
+.memseg{margin:-4px 0 14px;width:max-content}
+.seg{display:flex;background:var(--card);border-radius:99px;box-shadow:var(--sh);padding:3px}
+.seg button{border:0;background:none;border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px;min-height:38px;color:inherit;transition:background .2s}
+.seg button[aria-pressed=true]{background:var(--gin);color:var(--dark)}
+.cal{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:12px;margin-bottom:14px;animation:rise .4s both}
+.calh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.calh b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600}
+.calh small{display:block;font-size:12px;color:var(--soft);font-weight:600;text-align:center}
+.calh button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--gin2);color:inherit;font-size:22px;line-height:1}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.calg .wd{font-size:11px;text-align:center;color:var(--soft);font-weight:700;padding:2px 0 4px}
+.cd{aspect-ratio:1;border-radius:12px;border:0;background:var(--bg);position:relative;overflow:hidden;padding:0;font-size:12px;font-weight:700;color:inherit;animation:pop .35s both;animation-delay:calc(var(--i)*12ms)}
+.cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cd .dn{position:absolute;left:5px;top:3px;z-index:1}
+.cd.ph .dn{color:#fff;text-shadow:0 1px 3px #000c}
+.cd.hasm:not(.ph){background:var(--gin2)}
+.cd.today{box-shadow:inset 0 0 0 2.5px var(--gin)}
+.cd .dot{position:absolute;bottom:5px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--pink);z-index:1}
+.cd .c2{position:absolute;right:3px;bottom:3px;z-index:1;background:#000a;color:#fff;border-radius:99px;font-size:10px;padding:1px 5px}
+.cd.pad{visibility:hidden}
+.cd:disabled{opacity:.45}
+.calk{display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--soft);margin-top:10px}
+.calk i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin-right:5px;vertical-align:1px}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+.qd{border-radius:24px;padding:16px;margin-bottom:14px;background:linear-gradient(135deg,#ffd9b0,#ffc4d6);color:#1d1613;box-shadow:var(--sh);animation:rise .5s both}
+.qd .k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.qd h3{font-family:Fredoka,sans-serif;font-size:24px;font-weight:600;margin:4px 0 12px}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa{border:0;border-radius:18px;background:#fff9;min-height:64px;padding:10px;font-size:16px;font-weight:700;color:#1d1613;display:grid;gap:4px;place-items:center;transition:transform .15s,background .2s}
+.qa:active{transform:scale(.96)}
+.qa[aria-pressed=true]{background:#1d1613;color:#ffe3c8}
+.qa .avas:empty{display:none}
+.qa:disabled{cursor:default}
+.qst{margin:12px 0 0;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qst .big{font-family:Fredoka,sans-serif;font-size:18px}
+.jar{display:flex;gap:14px;align-items:center;border-radius:24px;padding:14px 16px;margin-bottom:18px;background:var(--dark);color:#ffe3c8;box-shadow:var(--sh);animation:rise .5s both;flex-wrap:wrap}
+.jar svg.jg{width:64px;height:80px;flex:none}
+.jar .jt{flex:1;min-width:160px}
+.jar .jt b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;display:block}
+.jar .jt span{font-size:14px;opacity:.85}
+.jbtns{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.jbtns button{border:0;border-radius:99px;min-height:44px;padding:8px 16px;font-weight:700;font-size:14px}
+.jbtns .p{background:var(--gin);color:#1d1613}
+.jbtns .s{background:#ffffff1f;color:#ffe3c8}
+.jbtns .sad{background:#d6ecff;color:#1d1613}
+.jar details{width:100%;font-size:14px}
+.jar summary{cursor:pointer;font-weight:700;opacity:.85;padding:4px 0;min-height:32px}
+.jl{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.jl li{background:#ffffff14;color:#ffe3c8;box-shadow:none;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.jl li p{margin:0;flex:1;white-space:pre-wrap}
+.jl li small{display:block;opacity:.7;font-size:12px}
+.jl .trash{color:#ffe3c8}
+#jv{margin:auto;border-radius:0;max-width:440px;padding:22px;text-align:center;background:transparent;box-shadow:none}
+#jv .paper{background:#fff4df;color:#1d1613;border-radius:18px;padding:26px 20px 20px;box-shadow:0 20px 50px #0006;transform-origin:50% 100%;animation:unfold .6s cubic-bezier(.2,.9,.25,1.2) both;position:relative}
+#jv .paper p{font-family:Fredoka,sans-serif;font-size:22px;line-height:1.35;margin:10px 0 14px;white-space:pre-wrap}
+#jv .paper .from{font-size:14px;color:#7d6a60;display:flex;gap:6px;justify-content:center;align-items:center}
+#jv .add{margin-top:16px}
+@keyframes unfold{from{opacity:0;transform:translateY(60px) scale(.4) rotate(-8deg)}}
 /* v5b: celebrations */
 .hat{display:none}
 body.party .hat{display:inline}
@@ -378,14 +438,19 @@ mark{background:var(--gin2);color:inherit;border-radius:4px;padding:0 1px}
   </section>
   <section id="v-memories" hidden>
     <div class="head"><h2>Memories</h2><button class="add" data-new="memories">+ Add</button></div>
+    <div class="seg memseg" role="group" aria-label="View"><button data-mv="list" aria-pressed="true">List</button><button data-mv="cal" aria-pressed="false">Calendar</button></div>
+    <div class="cal" id="cal" hidden></div>
     <div class="mems" id="l-memories"></div>
   </section>
   <section id="v-notes" hidden>
     <div class="head"><h2>Love notes</h2></div>
+    <div id="qday"></div>
+    <div id="jar"></div>
     <form class="compose" id="compose"><textarea id="ntext" rows="2" maxlength="500" placeholder="Write something sweet…" aria-label="New note"></textarea><div><span id="nleft"></span><button class="add" type="submit">Send note</button></div></form>
     <div class="board" id="l-notes"></div>
   </section>
   <p class="note" id="note"></p>
+  <dialog id="jv" aria-label="Note from the love jar"><div id="jvp"></div><button class="add" id="jvc">Close</button></dialog>
   <div class="foot" id="foot" hidden><button class="ghost" id="meb" hidden>Your profile</button><button class="ghost" id="install" hidden>Install the app</button><button class="ghost" id="notif" hidden>Turn on notifications</button><button class="out" id="out">Sign out</button></div>
 </main>
 
@@ -426,10 +491,13 @@ const TYPES={dates:{
  people:{
   kinds:[],
   fields:[['name','Your name','text','e.g. Maksym',1],['cat','Your cat','cat']]},
+ jar:{
+  kinds:['On a date','On a sad day'],
+  fields:[['text','Your note','textarea'],['kind','Opens','select'],['on','Open on (for “On a date”)','date']]},
  memories:{
   kinds:[],
   fields:[['title','Title','text','e.g. Our trip to Lviv',1],['date','Date','date'],['from','Linked to','link'],['note','Story','textarea'],['photos','Photos','photos']]}};
-const COLS=['dates','wishes','plans','memories','notes','people'];
+const COLS=['dates','wishes','plans','memories','notes','people','answers','jar'];
 const state=Object.fromEntries(COLS.map(c=>[c,new Map()]));
 const filt={wishes:'All',plans:'All'};
 let fb=null,db=null,assets=null,me=null,myEmail='',myName='';
@@ -643,7 +711,7 @@ async function signUrls(){
 async function render(){
   signUrls().catch(()=>{});
   {const p=state.people.get(me);if(p&&p.name)$('#meb').innerHTML=`${ava(p.cat)} You: ${esc(p.name)}`}
-  renderHero();renderDates();renderWishes();renderList('plans');renderMemories();renderNotes();renderWho();if($('#sr').open)runSearch();
+  renderHero();renderDates();renderWishes();renderList('plans');renderMemories();renderCal();renderNotes();renderQ();renderJar();renderWho();if($('#sr').open)runSearch();
 }
 
 /* ---- routing ---- */
@@ -704,11 +772,11 @@ function photoBlock(){
   const ph=editing.photos;
   return `${ph.map(id=>`<div class="thumb"><img src="${blob(id)}" alt=""><button type="button" data-rmph="${esc(id)}" aria-label="Remove photo">×</button></div>`).join('')}${assets?`<label class="up">+ Add picture<input type="file" accept="image/*" multiple id="phin"></label>`:''}`;
 }
-function openForm(t,id){
-  const T=TYPES[t],it=id?state[t].get(id):{kind:T.kinds[0],yearly:t==='dates'};
+function openForm(t,id,pre){
+  const T=TYPES[t],it=id?state[t].get(id):{kind:T.kinds[0],yearly:t==='dates',...(pre||{})};
   if(!it)return;
   editing={t,id:id||null,photos:Array.isArray(it.photos)?[...it.photos]:[],added:[],removed:[]};
-  const label={dates:'date',wishes:'wish',plans:'plan',memories:'memory',people:'profile'}[t];
+  const label={dates:'date',wishes:'wish',plans:'plan',memories:'memory',people:'profile',jar:'note for the jar'}[t];
   $('#frm').innerHTML=`<div class="grab"></div><h2><svg viewBox="0 0 24 24" style="color:var(--gin);width:30px"><use href="#pawi"/></svg>${id?'Edit':'New'} ${label}</h2>`+T.fields.map(([k,l,ty,ph,req])=>{
     const v=it[k];
     if(ty==='select')return `<label>${l}<select name="${k}">${T.kinds.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
@@ -771,6 +839,11 @@ $('#frm').addEventListener('submit',async e=>{
   if(it.link&&!/^https?:\/\//i.test(it.link))it.link='https://'+it.link;
   if(!old&&t!=='people'){it.at=Date.now();it.done=false;if(me)it.by=me}
   if(t==='people'&&!['black','ginger'].includes(it.cat))delete it.cat;
+  if(t==='jar'){
+    if(!it.text){f.elements.text.focus();return}
+    if(it.kind==='On a date'&&!it.on){f.elements.on.focus();f.elements.on.setCustomValidity('Pick the day it opens');f.elements.on.reportValidity();f.elements.on.setCustomValidity('');return}
+    if(it.kind!=='On a date')it.on='';
+  }
   const b=f.querySelector('[type=submit]').getBoundingClientRect();
   ed.saved=true;$('#dlg').close();
   if(!old)paws(b.left+b.width/2,b.top);
@@ -843,6 +916,106 @@ $('#compose').addEventListener('submit',async e=>{
   freshNotes.add(it.id);
   const r=e.submitter?e.submitter.getBoundingClientRect():null;if(r)paws(r.left+r.width/2,r.top);
   await save('notes',it);
+});
+
+
+/* ---- v6: photo calendar ---- */
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+let memView=localStorage.getItem('memView')==='cal'?'cal':'list';
+let calM=(()=>{const t=today();return new Date(t.getFullYear(),t.getMonth(),1)})();
+function renderCal(){
+  document.querySelectorAll('[data-mv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mv===memView));
+  $('#cal').hidden=memView!=='cal';$('#l-memories').hidden=memView==='cal';
+  if(memView!=='cal')return;
+  const y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();
+  const lead=(first.getDay()+6)%7,tk=ymd(today());
+  const byDay={};for(const i of state.memories.values())if(i.date&&i.date.startsWith(`${y}-${String(m+1).padStart(2,'0')}`))(byDay[i.date]=byDay[i.date]||[]).push(i);
+  const evDay={};
+  for(const i of state.dates.values()){const d=parse(i.date);if(!d)continue;if(i.yearly?d.getMonth()===m&&d.getFullYear()<=y:d.getMonth()===m&&d.getFullYear()===y)evDay[d.getDate()]=i.title}
+  for(const i of state.plans.values()){const d=parse(i.date);if(d&&d.getMonth()===m&&d.getFullYear()===y)evDay[d.getDate()]=evDay[d.getDate()]||i.title}
+  let cells='';
+  for(let k=0;k<lead;k++)cells+='<span class="cd pad"></span>';
+  for(let dd=1;dd<=days;dd++){
+    const key=`${y}-${String(m+1).padStart(2,'0')}-${String(dd).padStart(2,'0')}`,ms=byDay[key]||[];
+    const withPh=ms.find(i=>Array.isArray(i.photos)&&i.photos.length),future=key>tk;
+    const lab=ms.length?ms.map(i=>i.title).join(', '):(evDay[dd]||'Add a memory');
+    cells+=`<button class="cd${ms.length?' hasm':''}${withPh?' ph':''}${key===tk?' today':''}" style="--i:${dd}" data-cday="${key}" ${!ms.length&&future?'disabled':''} aria-label="${dd} ${esc(lab)}" title="${esc(lab)}">${withPh?`<img src="${blob(withPh.photos[0])}" alt="" loading="lazy">`:''}<span class="dn">${dd}</span>${ms.length>1?`<span class="c2">${ms.length}</span>`:''}${evDay[dd]&&!withPh?'<span class="dot"></span>':''}</button>`;
+  }
+  const n=Object.values(byDay).reduce((a,l)=>a+l.length,0);
+  $('#cal').innerHTML=`<div class="calh"><button data-calnav="-1" aria-label="Previous month">‹</button><div><b>${first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</b><small>${n?plural(n,'memory').replace('memorys','memories'):'No memories this month'}</small></div><button data-calnav="1" aria-label="Next month">›</button></div><div class="calg">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<span class="wd">${w}</span>`).join('')}${cells}</div><div class="calk"><span><i></i>Date or plan</span><span>Tap an empty day to add a memory</span></div>`;
+}
+
+/* ---- v6: question of the day ---- */
+const QS=[['Cats','Dogs'],['Sunrise','Sunset'],['Mountains','Sea'],['Coffee','Tea'],['Film','Digital'],['Pizza','Sushi'],['Summer','Winter'],['Movie night in','Dinner out'],['Sweet','Salty'],['Books','Movies'],['City trip','Nature trip'],['Breakfast in bed','Late-night snack'],['Rain sounds','Fireplace crackle'],['Early bird','Night owl'],['Road trip','Flight'],['Pancakes','Waffles'],['Black and white','Colour photos'],['Comedy','Horror'],['Hugs','Kisses'],['Plan everything','Go with the flow'],['Lviv','Odesa'],['Borscht','Varenyky'],['Board games','Video games'],['Chocolate','Ice cream'],['Beach','Pool'],['Handwritten letter','Surprise gift'],['Stay up late','Sleep in'],['Cook together','Order in'],['Snow day','Sunny day'],['Stars','City lights'],['Concert','Museum'],['Cosy socks','Bare feet'],['Spicy','Mild'],['Camping','Hotel'],['Morning walk','Evening walk'],['Cake','Cookies'],['Text','Call'],['Dance','Sing'],['Vintage','Modern'],['Picnic','Café'],['Puzzle','Crossword'],['Strawberry','Banana'],['Train','Car'],['Big party','Just us two'],['Ginger cat','Black cat'],['Autumn leaves','Spring flowers'],['Popcorn','Nachos'],['Photo album','Video diary'],['Lake','River'],['Wine','Hot chocolate'],['Mornings','Evenings'],['Bike ride','Long walk'],['Old songs','New songs'],['Window seat','Aisle seat'],['Cuddle a puppy','Cuddle a kitten'],['Sunflowers','Roses'],['Cinema','Theatre'],['Croissant','Cinnamon roll'],['Fireworks','Northern lights'],['Surprise date','Planned date']];
+const dayNo=()=>{const t=today();return Math.round(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/DAY)};
+function renderQ(){
+  const box=$('#qday');if(!box)return;
+  const tk=ymd(today()),q=QS[dayNo()%QS.length],pid=partnerOf(me);
+  const mine=state.answers.get(tk+'_'+me),theirs=pid&&state.answers.get(tk+'_'+pid);
+  const both=mine&&theirs,pn=esc(partnerName());
+  const opt=k=>{
+    const who=both?[mine.a===k?catOf(me):null,theirs.a===k?catOf(pid):null].filter(Boolean):mine&&mine.a===k?[catOf(me)]:[];
+    return `<button class="qa" data-qa="${k}" aria-pressed="${!!mine&&mine.a===k}" ${both?'disabled':''}><span>${esc(q[k])}</span><span class="avas">${who.map(ava).join('')}</span></button>`;
+  };
+  let st='';
+  if(both)st=mine.a===theirs.a?'<span class="big">It’s a match! 💞</span>':'<span class="big">Opposites attract 😼🐶</span>';
+  else if(mine)st=`${ava(catOf(pid))} Waiting for ${pn}. Answers show once you’ve both picked.`;
+  else if(theirs)st=`${ava(catOf(pid))} ${pn} has answered. Your turn!`;
+  else st='Pick one. Your answer stays hidden until you’ve both picked.';
+  let tot=0,match=0;
+  if(pid){for(const a of state.answers.values())if(a.by===me){const b=state.answers.get(a.date+'_'+pid);if(b){tot++;if(b.a===a.a)match++}}}
+  box.innerHTML=`<div class="qd"><span class="k">This or that · today</span><h3>${esc(q[0])} or ${esc(q[1]).toLowerCase()}?</h3><div class="qopts">${opt(0)}${opt(1)}</div><p class="qst">${st}</p>${tot?`<p class="qst" style="opacity:.75;font-size:13px">You’ve matched ${match} of ${plural(tot,'day')}</p>`:''}</div>`;
+}
+
+/* ---- v6: love jar ---- */
+function jarSvg(n){
+  const spots=[[22,62],[34,66],[44,60],[28,52],[40,50],[24,42],[36,40],[46,44],[30,32],[42,30]];
+  const cols=['#ff5d8f','#ffd9b0','#ffc4d6','#f2862a','#d6ecff'];
+  const hs=spots.slice(0,Math.min(n,spots.length)).map(([x,y],k)=>`<path transform="translate(${x-6} ${y-6}) scale(.5)" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${cols[k%cols.length]}"/>`).join('');
+  return `<svg class="jg" viewBox="0 0 64 80" aria-hidden="true"><rect x="17" y="3" width="30" height="9" rx="3" fill="#c98a4b"/><path d="M20 12h24v5c8 4 13 10 13 20v28c0 8-6 12-14 12H21c-8 0-14-4-14-12V37c0-10 5-16 13-20z" fill="#ffffff18" stroke="#ffe3c8" stroke-width="2.5"/>${hs}<path d="M14 36c0-6 3-10 7-12" stroke="#fff8" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
+}
+function renderJar(){
+  const box=$('#jar');if(!box)return;
+  const tk=ymd(today()),all=[...state.jar.values()],pn=esc(partnerName()),pid=partnerOf(me);
+  const inc=all.filter(i=>i.by!==me&&!i.openedAt);
+  const ready=inc.filter(i=>i.kind==='On a date'&&i.on&&i.on<=tk).sort((a,b)=>a.on<b.on?-1:1);
+  const sad=inc.filter(i=>i.kind!=='On a date');
+  const later=inc.filter(i=>i.kind==='On a date'&&i.on>tk).sort((a,b)=>a.on<b.on?-1:1);
+  const opened=all.filter(i=>i.by!==me&&i.openedAt).sort((a,b)=>b.openedAt-a.openedAt);
+  const mine=all.filter(i=>i.by===me).sort((a,b)=>(b.at||0)-(a.at||0));
+  let line;
+  if(ready.length)line=`${ready.length===1?'A note is':plural(ready.length,'note')+' are'} ready to open!`;
+  else if(inc.length)line=`${plural(inc.length,'note')} from ${pn} ${inc.length===1?'is':'are'} waiting.${later.length?` Next one opens on ${fmt(parse(later[0].on))}.`:''}`;
+  else line=`Leave notes for ${pn} that open on a chosen day, or on a sad day.`;
+  const li=(i,own)=>`<li><p>${esc(i.text)}<small>${own?(i.openedAt?'Opened '+fmt(new Date(i.openedAt)):i.kind==='On a date'?'Opens on '+fmt(parse(i.on)):'For a sad day'):'Opened '+fmt(new Date(i.openedAt))}</small></p>${own?`<button class="trash" data-trash="jar" data-id="${esc(i.id)}" aria-label="Delete note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/></svg></button>`:''}</li>`;
+  box.innerHTML=`<div class="jar">${jarSvg(inc.length+mine.filter(i=>!i.openedAt).length)}<div class="jt"><b>Love jar</b><span>${line}</span></div><div class="jbtns">${ready.length?'<button class="p" data-jopen="ready">Open it 💌</button>':''}${sad.length?'<button class="sad" data-jopen="sad">I’m having a sad day</button>':''}<button class="${ready.length?'s':'p'}" data-new="jar">+ Put a note in</button></div>${opened.length?`<details><summary>Opened notes (${opened.length})</summary><ul class="jl">${opened.map(i=>li(i,false)).join('')}</ul></details>`:''}${mine.length?`<details><summary>Your notes in the jar (${mine.length})</summary><ul class="jl">${mine.map(i=>li(i,true)).join('')}</ul></details>`:''}</div>`;
+  if(pid===null&&!inc.length&&!mine.length)box.querySelector('.jt span').textContent='Leave notes for each other that open on a chosen day, or on a sad day.';
+}
+function openJar(it){
+  $('#jvp').innerHTML=`<div class="paper">${ava(catOf(it.by))}<p>${esc(it.text)}</p><div class="from">from ${esc(nameOf(it.by)||'your love')}${it.kind==='On a date'&&it.on?' · for '+fmt(parse(it.on)):''}</div></div>`;
+  $('#jv').showModal();
+  if(typeof confetti==='function'&&!calm)confetti();
+  save('jar',{...it,openedAt:Date.now()});
+}
+$('#jvc').addEventListener('click',()=>$('#jv').close());
+$('#jv').addEventListener('click',e=>{if(e.target===$('#jv'))$('#jv').close()});
+document.addEventListener('click',e=>{
+  const mv=e.target.closest('[data-mv]');if(mv){memView=mv.dataset.mv;localStorage.setItem('memView',memView);renderCal();return}
+  const cn=e.target.closest('[data-calnav]');if(cn){calM=new Date(calM.getFullYear(),calM.getMonth()+Number(cn.dataset.calnav),1);renderCal();return}
+  const cd=e.target.closest('[data-cday]');
+  if(cd){const key=cd.dataset.cday,ms=[...state.memories.values()].filter(i=>i.date===key);
+    if(!ms.length)return openForm('memories',null,{date:key});
+    const p=ms.find(i=>Array.isArray(i.photos)&&i.photos.length)||ms[0];
+    return (Array.isArray(p.photos)&&p.photos.length)?openLb(p.id,'memories'):openForm('memories',p.id)}
+  const qa=e.target.closest('[data-qa]');
+  if(qa&&me){const tk=ymd(today()),pid=partnerOf(me);if(pid&&state.answers.get(tk+'_'+me)&&state.answers.get(tk+'_'+pid))return;
+    const q=QS[dayNo()%QS.length],r=qa.getBoundingClientRect();paws(r.left+r.width/2,r.top+r.height/2);
+    return save('answers',{id:tk+'_'+me,date:tk,q:q.join(' / '),a:Number(qa.dataset.qa),by:me,at:Date.now()})}
+  const jo=e.target.closest('[data-jopen]');
+  if(jo){const tk=ymd(today()),inc=[...state.jar.values()].filter(i=>i.by!==me&&!i.openedAt);
+    const pool=jo.dataset.jopen==='ready'?inc.filter(i=>i.kind==='On a date'&&i.on&&i.on<=tk).sort((a,b)=>a.on<b.on?-1:1):inc.filter(i=>i.kind!=='On a date');
+    const it=jo.dataset.jopen==='ready'?pool[0]:pool[Math.floor(Math.random()*pool.length)];
+    if(it)openJar(it);return}
 });
 
 /* ---- clicks ---- */
