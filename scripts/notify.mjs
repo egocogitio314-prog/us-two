@@ -49,7 +49,10 @@ function nextMilestone(since) {
 }
 const trunc = (s, n = 120) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 
-const tokens = (await db.collection('tokens').get()).docs.map(d => ({ token: d.id, uid: d.data().uid }));
+const tokens = (await db.collection('tokens').get()).docs.map(d => ({ token: d.id, uid: d.data().uid, ua: d.data().ua || '' }));
+// Coarse device list only (the Actions log is public): e.g. "Windows · Chrome".
+const kindOf = ua => `${/iPhone|iPad/.test(ua) ? 'iPhone' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'Mac' : 'Other'} · ${/Edg\//.test(ua) ? 'Edge' : /Firefox/.test(ua) ? 'Firefox' : /Chrome|CriOS/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Browser'}`;
+console.log('Devices:', tokens.map(t => kindOf(t.ua)).join(', ') || 'none');
 if (!tokens.length) { console.log('No devices have notifications on.'); process.exit(TEST ? 1 : 0); }
 const people = Object.fromEntries((await db.collection('people').get()).docs.map(d => [d.id, d.data()]));
 const nameOf = id => (people[id] && people[id].name) || 'your love';

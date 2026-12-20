@@ -1197,7 +1197,12 @@ async function refreshPush(){
     const token=await fb.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});
     if(token&&token!==old){db.doc('tokens/'+old).delete().catch(()=>{});LS.set('pushToken',token)}
     if(token)await db.doc('tokens/'+token).set({uid:me,at:Date.now(),ua:navigator.userAgent.slice(0,120)});
-    fb.messaging().onMessage(p=>{const d=p.data||{},n=p.notification||{};if(d.kind==='note')return;toast(`${ava('ginger')}<span>${esc(n.title||'')}${n.body?': '+esc(n.body):''}</span>`,6000)});
+    fb.messaging().onMessage(async p=>{const d=p.data||{},n=p.notification||{};
+      // the site is open: show a real system notification too, so it is never missed
+      if(!(d.kind==='note'&&location.hash==='#notes'&&document.visibilityState==='visible')){
+        try{const r=swReg||await navigator.serviceWorker.ready;await r.showNotification(n.title||'Us two',{body:n.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:(d.kind||'msg')+':'+(n.title||''),data:{link:d.link||''}})}catch(e){}
+      }
+      if(d.kind!=='note')toast(`${ava('ginger')}<span>${esc(n.title||'')}${n.body?': '+esc(n.body):''}</span>`,6000)});
   }catch(e){}
 }
 
