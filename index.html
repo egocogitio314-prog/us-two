@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Us two</title>
 <meta name="description" content="Our shared wishlist, plans, dates, memories and love notes.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#f2862a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cg fill=%22%23f2862a%22%3E%3Cellipse cx=%2212%22 cy=%2216%22 rx=%225.5%22 ry=%224.5%22/%3E%3Ccircle cx=%225%22 cy=%2210%22 r=%222.4%22/%3E%3Ccircle cx=%229.3%22 cy=%225.6%22 r=%222.4%22/%3E%3Ccircle cx=%2214.7%22 cy=%225.6%22 r=%222.4%22/%3E%3Ccircle cx=%2219%22 cy=%2210%22 r=%222.4%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -187,9 +188,9 @@ nav a{font-size:11px;padding:6px 1px;min-height:56px}
 .out{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:13px;min-height:44px;display:block;margin:0 auto}
 </style>
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@13.4.0/firebase-app-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@13.4.0/firebase-auth-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@13.4.0/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@13.4.0/firebase-app-compat.js" integrity="sha384-vUeQRrZnYEGSJG28QTRheyEPzsOvJZ7eZtcwAXRYwqdXxbds3zzelpA5IkfJst4T" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@13.4.0/firebase-auth-compat.js" integrity="sha384-8vGoPNF0eSBQDVwYPTtpMBKGLPlwt3i4Fcm0S2n/yBS9Hm/K73f8BEbq5QVm8LGu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@13.4.0/firebase-firestore-compat.js" integrity="sha384-rX+cv4PoaSGY6KO8wZfVsz7XHAPPHA2DR1joMSeNnOyo+O9YN4Ed7x9W4A+9rZbM" crossorigin="anonymous"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -305,7 +306,8 @@ const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const SLEEP='<svg viewBox="0 0 140 70"><use href="#sleep"/></svg>';
 const urls={};
 const PIX='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
-const blob=id=>urls[id]||PIX;
+const SAFEIMG=/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/;
+const blob=id=>esc(SAFEIMG.test(urls[id]||'')?urls[id]:PIX);
 
 const TYPES={dates:{
   kinds:['Anniversary','Birthday','Together since','Trip','Other'],
@@ -401,7 +403,7 @@ function renderList(t){
     const d=parse(i.date);
     const meta=[(t==='wishes'?forWhom(i):'')+esc(i.kind),i.price?esc(i.price):'',d?fmt(d):'',i.place?esc(i.place):''].filter(Boolean).join(' · ');
     let shop='';try{shop=new URL(i.link).hostname.replace(/^www\./,'')}catch(e){}
-    const link=/^https:\/\//i.test(i.link||'')?`<a class="link" href="${esc(i.link)}" target="_blank" rel="noopener">${shop?'Open on '+esc(shop):'Open link'} →</a>`:'';
+    const link=/^https:\/\//i.test(i.link||'')?`<a class="link" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${shop?'Open on '+esc(shop):'Open link'} →</a>`:'';
     const ph=Array.isArray(i.photos)?i.photos:[];
     const pic=ph.length?`<button class="wimg" data-lb="${esc(i.id)}" data-lbt="${t}" aria-label="View picture"><img src="${blob(ph[0])}" alt="" loading="lazy"></button>`:'';
     return `<li class="${i.done?'done':''}" style="--i:${ix}"><button class="tick" data-tick="${t}" data-id="${esc(i.id)}" aria-pressed="${!!i.done}" aria-label="Mark done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></button>${pic}<div style="flex:1"><button class="body" data-edit="${t}" data-id="${esc(i.id)}" style="width:100%"><span class="t">${esc(i.title)}</span><span class="m">${meta}${who(i)}</span>${i.note?`<span class="m">${esc(i.note)}</span>`:''}</button>${link}</div></li>`}).join('')
@@ -426,7 +428,7 @@ function renderNotes(){
     const likes=Array.isArray(i.likes)?i.likes:[],mine=me&&likes.includes(me);
     const rot=((i.id.charCodeAt(0)+i.id.charCodeAt(1))%7-3)*.7;
     const when=new Date(i.at||0).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-    return `<div class="nt${freshNotes.has(i.id)?' new':''}" style="--i:${ix};--rot:${rot}deg;background:${NCOL[(i.color||0)%NCOL.length]}"><p>${esc(i.text)}</p><div class="ft">${ava(catOf(i.by))}<span>${when}</span><button class="lk" data-like="${esc(i.id)}" aria-pressed="${!!mine}" aria-label="Love it">♥${likes.length?' '+likes.length:''}</button>${i.by===me||!i.by?`<button data-delnote="${esc(i.id)}" aria-label="Delete note">×</button>`:''}</div></div>`}).join('')
+    return `<div class="nt${freshNotes.has(i.id)?' new':''}" style="--i:${ix};--rot:${rot}deg;background:${NCOL[Math.abs(Number(i.color)|0)%NCOL.length]}"><p>${esc(i.text)}</p><div class="ft">${ava(catOf(i.by))}<span>${when}</span><button class="lk" data-like="${esc(i.id)}" aria-pressed="${!!mine}" aria-label="Love it">♥${likes.length?' '+likes.length:''}</button>${i.by===me||!i.by?`<button data-delnote="${esc(i.id)}" aria-label="Delete note">×</button>`:''}</div></div>`}).join('')
     :`<div class="empty" style="grid-column:1/-1">${SLEEP}<span>No notes yet. Leave the first one.</span></div>`;
   freshNotes.clear();
 }
@@ -437,7 +439,7 @@ async function signUrls(){
   if(!need.length)return;
   need.forEach(p=>loadingPh.add(p));
   const snaps=await Promise.all(need.map(p=>db.doc('photos/'+p).get().catch(()=>null)));
-  let got=0;snaps.forEach((sn,k)=>{loadingPh.delete(need[k]);const d=sn&&sn.exists&&sn.data();if(d&&/^data:image\//.test(d.src||'')){urls[need[k]]=d.src;got++}});
+  let got=0;snaps.forEach((sn,k)=>{loadingPh.delete(need[k]);const d=sn&&sn.exists&&sn.data();if(d&&SAFEIMG.test(d.src||'')){urls[need[k]]=d.src;got++}});
   if(got){renderList('wishes');renderMemories()}
 }
 async function render(){
