@@ -25,7 +25,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .wrap{max-width:680px;margin:0 auto}
 
-header{background:var(--gin);color:var(--dark);border-radius:0 0 36px 36px;overflow:hidden;position:relative}
+header{background:linear-gradient(to top,rgba(29,22,19,.14) calc(min(100vw,680px)*.05),transparent 0) var(--gin);color:var(--dark);border-radius:0 0 36px 36px;overflow:hidden;position:relative}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px 0}
 .top h1{font-size:30px;display:flex;align-items:center;gap:8px}
 .sync{font-size:13px;font-weight:600;background:rgba(255,255,255,.35);padding:5px 12px;border-radius:99px;display:flex;align-items:center;gap:6px}
@@ -57,6 +57,7 @@ li.done .t{text-decoration:line-through}
 .anim li{animation:rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
 .n{flex:none;width:66px;height:66px;border-radius:18px;background:var(--gin2);display:grid;place-content:center;text-align:center}
 .n b{font-size:28px;color:var(--gin)}
+.n b.long{font-size:19px}
 .n small{font-size:11px;font-weight:600;color:var(--soft);line-height:1.1}
 li.soon .n{background:var(--gin)}li.soon .n b,li.soon .n small{color:var(--dark)}
 .tick{flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--gin);background:none;display:grid;place-items:center;color:#fff;padding:0;transition:background .2s}
@@ -106,7 +107,8 @@ nav a{font-size:11px;padding:6px 1px;min-height:56px}
 .m .ava{width:20px;height:20px;padding:1px;margin-inline-end:3px}
 .avas{display:inline-flex;vertical-align:middle;margin-inline-end:3px}.avas .ava{margin-inline-end:0}.avas .ava+.ava{margin-inline-start:-7px}
 .who{display:flex;align-items:center;gap:12px;background:var(--dark);color:#ffe3c8;border-radius:22px;padding:14px;margin-bottom:18px;flex-wrap:wrap;animation:rise .5s both}
-.who p{margin:0;flex:1 1 160px;font-weight:600}
+.who p{margin:0;flex:1 1 100%;font-weight:600}
+.who button{flex:1}
 .who button{border:0;border-radius:18px;background:rgba(255,255,255,.1);color:inherit;padding:8px 12px;display:grid;justify-items:center;gap:4px;font-weight:800;font-size:13px;min-width:96px;transition:transform .15s}
 .who button:active{transform:scale(.94)}
 .who .ava{width:52px;height:52px}
@@ -141,18 +143,20 @@ nav a{font-size:11px;padding:6px 1px;min-height:56px}
 .res.land{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 .bigpaw{width:64px;height:64px;color:var(--gin);margin:0 auto;display:block}
 .bigpaw.spin{animation:tap .2s infinite alternate}
-.compose{display:grid;gap:10px;margin-bottom:18px}
+.compose{display:grid;gap:10px;margin-bottom:18px;padding:0}
 .compose div{display:flex;gap:10px;align-items:center}
 .compose div span{flex:1;font-size:13px;color:var(--soft)}
 .nt{padding:14px;border-radius:6px 18px 18px 18px;color:#1d1613;box-shadow:var(--sh);transform:rotate(var(--rot));display:grid;gap:10px;align-content:space-between}
 .anim .nt,.nt.new{animation:drop .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i,0)*40ms)}
 .nt p{margin:0;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
-.ft{display:flex;align-items:center;gap:6px;font-size:12px;color:#5c4a40}
-.ft span{flex:1}
+.ft{display:flex;align-items:center;gap:6px;font-size:12px;color:#5c4a40;flex-wrap:wrap;justify-content:flex-end}
+.ft .ava{margin-inline-end:auto}
+.ft .when{white-space:nowrap;margin-inline-end:auto}
 .nt button{border:0;background:rgba(255,255,255,.55);border-radius:99px;min-height:34px;min-width:34px;padding:0 9px;font-weight:800;color:#1d1613}
 .nt .lk[aria-pressed=true]{background:#ff5d8f;color:#fff}
 .toast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-160%);background:var(--dark);color:#ffe3c8;border-radius:99px;padding:8px 18px 8px 8px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;z-index:30;transition:transform .5s cubic-bezier(.3,1.4,.5,1);box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100% - 24px)}
-.toast.on{transform:translate(-50%,0)}
+.toast{visibility:hidden;transition:transform .5s cubic-bezier(.3,1.4,.5,1),visibility 0s .5s}
+.toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .toast .ava{width:38px;height:38px;animation:hop .6s 3}
 @keyframes tap{from{transform:rotate(-15deg)}to{transform:rotate(12deg) translateY(-6px)}}
 @keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-8deg) scale(.9)}to{opacity:1;transform:rotate(var(--rot))}}
@@ -189,7 +193,7 @@ form .acts{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom));back
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,dialog[open],dialog[open]::backdrop{animation:none!important;transition:none!important}}
 .gate{position:fixed;inset:0;z-index:40;background:var(--gin);color:var(--dark);display:grid;place-items:center;padding:24px}
 .gate form{background:var(--bg);color:var(--ink);border-radius:28px;padding:26px 20px;max-width:380px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:rise .5s both}
-.gate h2{font-size:32px;text-align:center}
+.gate h2{font-size:32px;text-align:center;justify-content:center}
 .gate p{margin:0;text-align:center;color:var(--soft)}
 .gate .cats{display:flex;justify-content:center;gap:4px}.gate .cats .ava{width:64px;height:64px;animation:hop 1.2s infinite}.gate .cats .ava+.ava{animation-delay:.3s}
 .out{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:13px;min-height:44px;display:block;margin:0 auto}
@@ -216,7 +220,6 @@ form .acts{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom));back
   </div>
   <div class="together" id="together"></div>
   <svg class="scene" viewBox="0 0 360 150" role="img" aria-label="A black cat and a ginger cat sitting together, a dog peeking in">
-    <path d="M0 132 H360 V150 H0Z" fill="#1d1613" opacity=".14"/>
     <!-- black cat -->
     <g transform="translate(118 134) scale(-1 1)">
       <path class="tail" d="M26 -6 C58 -6 66 -44 46 -60" stroke="#1d1613" stroke-width="10" fill="none" stroke-linecap="round"/>
@@ -379,7 +382,7 @@ function renderHero(){
   if(h){
     if(h.n.days===0){$('#heroN').textContent='♥';shown=null}else countTo($('#heroN'),h.n.days);
     $('#heroL').textContent=h.n.days===0?'Today: '+h.i.title:(h.n.days===1?'day until ':'days until ')+h.i.title;
-    $('#heroS').textContent=fmt(h.n.at)+(h.n.years>0?' · '+plural(h.n.years,'year'):'');
+    $('#heroS').textContent=fmt(h.n.at)+(h.n.years>0&&h.i.kind==='Birthday'?' · turns '+h.n.years:h.n.years>0&&h.i.kind==='Anniversary'?' · '+plural(h.n.years,'year'):'');
   }else{
     $('#heroN').textContent='♥';shown=null;$('#heroL').textContent='Add your first important date';
     $('#heroS').textContent='The next one counts down here.';
@@ -390,14 +393,15 @@ function renderHero(){
 }
 function renderDates(){
   const rows=[...state.dates.values()].map(i=>({i,n:nextOf(i)}))
-    .sort((a,b)=>{const k=x=>x.n?(x.n.days<0?1e6-x.n.days:x.n.days):2e6;return k(a)-k(b)});
+    .sort((a,b)=>{const k=x=>x.i.kind==='Together since'?-1:x.n?(x.n.days<0?1e6-x.n.days:x.n.days):2e6;return k(a)-k(b)});
   $('#l-dates').innerHTML=rows.length?rows.map(({i,n},ix)=>{
     let num='',sm='';
     if(i.kind==='Together since'&&parse(i.date)){num=since(parse(i.date)).days.toLocaleString('en');sm='days'}
     else if(n){num=n.days<0?Math.abs(n.days):(n.days===0?'♥':n.days);sm=n.days<0?'days ago':(n.days===0?'today':(n.days===1?'day':'days'))}
-    const meta=[esc(i.kind),n?fmt(n.at):'',n&&n.years>0&&i.kind!=='Together since'?(i.kind==='Birthday'?'turns '+n.years:plural(n.years,'year')):''].filter(Boolean).join(' · ');
+    const ts=i.kind==='Together since';
+    const meta=[ts?'Since '+(parse(i.date)?fmt(parse(i.date)):''):esc(i.kind),!ts&&n?fmt(n.at):'',!ts&&n&&n.years>0&&(i.kind==='Birthday'||i.kind==='Anniversary')?(i.kind==='Birthday'?'turns '+n.years:plural(n.years,'year')):''].filter(Boolean).join(' · ');
     const cls=n&&n.days<0?'done':(n&&n.days<=7&&i.kind!=='Together since'?'soon':'');
-    return `<li class="${cls}" style="--i:${ix}"><div class="n"><b>${num}</b><small>${sm}</small></div><button class="body" data-edit="dates" data-id="${esc(i.id)}"><span class="t">${esc(i.title)}</span><span class="m">${meta}${who(i)}</span>${i.note?`<span class="m">${esc(i.note)}</span>`:''}</button><button class="trash" data-trash="dates" data-id="${esc(i.id)}" aria-label="Delete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>`}).join('')
+    return `<li class="${cls}" style="--i:${ix}"><div class="n"><b class="${String(num).length>3?'long':''}">${num}</b><small>${sm}</small></div><button class="body" data-edit="dates" data-id="${esc(i.id)}"><span class="t">${esc(i.title)}</span><span class="m">${meta}${who(i)}</span>${i.note?`<span class="m">${esc(i.note)}</span>`:''}</button><button class="trash" data-trash="dates" data-id="${esc(i.id)}" aria-label="Delete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>`}).join('')
     :`<li class="empty">${SLEEP}<span>No dates yet. Add your anniversary, birthdays, and the day you met (type “Together since”).</span></li>`;
 }
 function renderList(t){
@@ -436,7 +440,7 @@ function renderNotes(){
     const likes=Array.isArray(i.likes)?i.likes:[],mine=me&&likes.includes(me);
     const rot=((i.id.charCodeAt(0)+i.id.charCodeAt(1))%7-3)*.7;
     const when=new Date(i.at||0).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-    return `<div class="nt${freshNotes.has(i.id)?' new':''}" style="--i:${ix};--rot:${rot}deg;background:${NCOL[Math.abs(Number(i.color)|0)%NCOL.length]}"><p>${esc(i.text)}</p><div class="ft">${ava(catOf(i.by))}<span>${when}</span><button class="lk" data-like="${esc(i.id)}" aria-pressed="${!!mine}" aria-label="Love it">♥${likes.length?' '+likes.length:''}</button>${i.by===me||!i.by?`<button data-delnote="${esc(i.id)}" aria-label="Delete note">×</button>`:''}</div></div>`}).join('')
+    return `<div class="nt${freshNotes.has(i.id)?' new':''}" style="--i:${ix};--rot:${rot}deg;background:${NCOL[Math.abs(Number(i.color)|0)%NCOL.length]}"><p>${esc(i.text)}</p><div class="ft">${ava(catOf(i.by))}<span class="when">${when}</span><button class="lk" data-like="${esc(i.id)}" aria-pressed="${!!mine}" aria-label="Love it">♥${likes.length?' '+likes.length:''}</button>${i.by===me||!i.by?`<button data-delnote="${esc(i.id)}" aria-label="Delete note">×</button>`:''}</div></div>`}).join('')
     :`<div class="empty" style="grid-column:1/-1">${SLEEP}<span>No notes yet. Leave the first one.</span></div>`;
   freshNotes.clear();
 }
