@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '*/10 * * * *'
   workflow_dispatch:
+    inputs:
+      test:
+        description: 'Send a test notification to every device'
+        type: boolean
+        default: true
 permissions:
   contents: read
 concurrency:
@@ -24,3 +29,4 @@ jobs:
       - run: node notify.mjs
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}

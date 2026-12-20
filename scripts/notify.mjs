@@ -12,7 +12,11 @@ const TZ = 'Europe/Kyiv';
 const DAY = 864e5;
 
 const raw = process.env.FIREBASE_SERVICE_ACCOUNT || '';
-if (!raw.trim()) { console.log('No FIREBASE_SERVICE_ACCOUNT secret yet: nothing to do.'); process.exit(0); }
+const TEST = process.env.TEST === 'true';
+if (!raw.trim()) {
+  if (TEST) { console.error('FIREBASE_SERVICE_ACCOUNT secret is missing.'); process.exit(1); }
+  console.log('No FIREBASE_SERVICE_ACCOUNT secret yet: nothing to do.'); process.exit(0);
+}
 initializeApp({ credential: cert(JSON.parse(raw)) });
 const db = getFirestore();
 const fcm = getMessaging();
@@ -46,13 +50,14 @@ function nextMilestone(since) {
 const trunc = (s, n = 120) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 
 const tokens = (await db.collection('tokens').get()).docs.map(d => ({ token: d.id, uid: d.data().uid }));
-if (!tokens.length) { console.log('No devices have notifications on.'); process.exit(0); }
+if (!tokens.length) { console.log('No devices have notifications on.'); process.exit(TEST ? 1 : 0); }
 const people = Object.fromEntries((await db.collection('people').get()).docs.map(d => [d.id, d.data()]));
 const nameOf = id => (people[id] && people[id].name) || 'your love';
 
 const metaRef = db.doc('meta/push');
 const meta = (await metaRef.get()).data() || {};
 const msgs = [];
+if (TEST) msgs.push({ kind: 'test', title: 'Test notification 🐾', body: 'Notifications work! Meow from the cats.', link: SITE + '#dates' });
 
 // 1. New love notes since the last run (the first run only remembers "now").
 const since = typeof meta.lastNoteAt === 'number' ? meta.lastNoteAt : Date.now();
