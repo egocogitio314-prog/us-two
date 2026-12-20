@@ -6,6 +6,6 @@ window.APP_CONFIG = {
   storageBucket: "ustwo-909ac.firebasestorage.app",
   messagingSenderId: "424305548905",
   appId: "1:424305548905:web:fded8f01c01c609ea94cf8",
-  // reCAPTCHA v3 site key for App Check (public). Leave empty to switch App Check off.
-  recaptchaSiteKey: "6LfuMUwuAAAAAJ4YjmURsz2RzckrJa67DRTUUAk7"
+  // Fraud Defense (reCAPTCHA Enterprise) web key for App Check (public). Empty = App Check off.
+  recaptchaSiteKey: ""
 };

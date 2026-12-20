@@ -701,8 +701,8 @@ function start(u){
   const C=window.APP_CONFIG||{};
   if(!window.firebase||!C.apiKey||/YOUR/.test(C.apiKey)){status('Offline');warn('The app is not set up yet: fill in config.js.');return}
   fb=firebase.initializeApp(C);
-  // App Check: proves requests come from this site, so scripts elsewhere can't use the project.
-  if(C.recaptchaSiteKey&&firebase.appCheck){try{fb.appCheck().activate(new firebase.appCheck.ReCaptchaV3Provider(C.recaptchaSiteKey),true)}catch(e){console.warn('App Check',e)}}
+  // App Check (reCAPTCHA Enterprise / Fraud Defense key): proves requests come from this site, so scripts elsewhere can't use the project.
+  if(C.recaptchaSiteKey&&firebase.appCheck){try{fb.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(C.recaptchaSiteKey),true)}catch(e){console.warn('App Check',e)}}
   try{fb.firestore().enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
   fb.auth().getRedirectResult().catch(err=>{$('#gmsg').textContent='Could not sign in: '+err.message});
   fb.auth().onAuthStateChanged(u=>{
