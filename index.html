@@ -189,6 +189,7 @@ nav a{font-size:11px;padding:6px 1px;min-height:56px}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@13.4.0/firebase-app-compat.js" integrity="sha384-vUeQRrZnYEGSJG28QTRheyEPzsOvJZ7eZtcwAXRYwqdXxbds3zzelpA5IkfJst4T" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@13.4.0/firebase-app-check-compat.js" integrity="sha384-rSWrodA4qy0g4lYHekntuFaV3Vye9a6hjUM6+jHeElyknToogl6F41vZckuiIQxK" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@13.4.0/firebase-auth-compat.js" integrity="sha384-8vGoPNF0eSBQDVwYPTtpMBKGLPlwt3i4Fcm0S2n/yBS9Hm/K73f8BEbq5QVm8LGu" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@13.4.0/firebase-firestore-compat.js" integrity="sha384-rX+cv4PoaSGY6KO8wZfVsz7XHAPPHA2DR1joMSeNnOyo+O9YN4Ed7x9W4A+9rZbM" crossorigin="anonymous"></script>
 </head>
@@ -700,6 +701,8 @@ function start(u){
   const C=window.APP_CONFIG||{};
   if(!window.firebase||!C.apiKey||/YOUR/.test(C.apiKey)){status('Offline');warn('The app is not set up yet: fill in config.js.');return}
   fb=firebase.initializeApp(C);
+  // App Check: proves requests come from this site, so scripts elsewhere can't use the project.
+  if(C.recaptchaSiteKey&&firebase.appCheck){try{fb.appCheck().activate(new firebase.appCheck.ReCaptchaV3Provider(C.recaptchaSiteKey),true)}catch(e){console.warn('App Check',e)}}
   try{fb.firestore().enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
   fb.auth().getRedirectResult().catch(err=>{$('#gmsg').textContent='Could not sign in: '+err.message});
   fb.auth().onAuthStateChanged(u=>{
