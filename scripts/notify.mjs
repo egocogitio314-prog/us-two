@@ -60,7 +60,12 @@ const nameOf = id => (people[id] && people[id].name) || 'your love';
 const metaRef = db.doc('meta/push');
 const meta = (await metaRef.get()).data() || {};
 const msgs = [];
-if (TEST) msgs.push({ kind: 'test', title: 'Test notification 🐾', body: 'Notifications work! Meow from the cats.', link: SITE + '#dates' });
+// Ukrainian versions: each person gets notifications in the language they picked in the app.
+const ukPl = (n, f) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? f[0] : a >= 2 && a <= 4 && (b < 12 || b > 14) ? f[1] : f[2]; };
+const ukYears = n => `${n} ${ukPl(n, ['рік', 'роки', 'років'])}`;
+const ukMs = t => { let m; if ((m = /^(\d+) days together$/i.exec(t))) return `${m[1]} ${ukPl(+m[1], ['день', 'дні', 'днів'])} разом`; if (/^half a year together$/i.test(t)) return 'Пів року разом'; if ((m = /^(\d+) years? together$/i.exec(t))) return `${ukYears(+m[1])} разом`; return t; };
+const ukWhen = d => d === 0 ? 'Сьогодні' : d === 1 ? 'Завтра' : 'Через тиждень';
+if (TEST) msgs.push({ kind: 'test', title: 'Test notification 🐾', body: 'Notifications work! Meow from the cats.', uk: { title: 'Тестове сповіщення 🐾', body: 'Сповіщення працюють! Мяу від котиків.' }, link: SITE + '#dates' });
 
 // 1. New love notes since the last run (the first run only remembers "now").
 const since = typeof meta.lastNoteAt === 'number' ? meta.lastNoteAt : Date.now();
@@ -68,7 +73,7 @@ let lastNoteAt = since;
 const notes = (await db.collection('notes').where('at', '>', since).get()).docs.map(d => d.data());
 for (const n of notes) {
   lastNoteAt = Math.max(lastNoteAt, Number(n.at) || 0);
-  msgs.push({ except: n.by, kind: 'note', title: `New love note from ${nameOf(n.by)}`, body: trunc(n.text), link: SITE + '#notes' });
+  msgs.push({ except: n.by, kind: 'note', title: `New love note from ${nameOf(n.by)}`, body: trunc(n.text), uk: { title: `Нова записка від ${nameOf(n.by)}`, body: trunc(n.text) }, link: SITE + '#notes' });
 }
 
 // 2. Daily reminders, once a day after 9:00.
@@ -84,30 +89,36 @@ if (hour >= 9 && remindedOn !== todayStr) {
     if (n.days === 0 && it.kind === 'Birthday') title = `Happy birthday! ${it.title}`;
     if (n.days === 0 && it.kind === 'Anniversary') title = `Happy anniversary! ${it.title}`;
     const body = it.kind === 'Birthday' && n.years ? `Turns ${n.years}` : it.kind === 'Anniversary' && n.years ? `${n.years} year${n.years === 1 ? '' : 's'}` : (it.note ? trunc(it.note) : 'Open Us two');
-    msgs.push({ kind: 'date', title, body, link: SITE + '#dates' });
+    let ukTitle = `${ukWhen(n.days)}: ${it.title}`;
+    if (n.days === 0 && it.kind === 'Birthday') ukTitle = `З днем народження! ${it.title}`;
+    if (n.days === 0 && it.kind === 'Anniversary') ukTitle = `З річницею! ${it.title}`;
+    const ukBody = it.kind === 'Birthday' && n.years ? `Виповнюється ${n.years}` : it.kind === 'Anniversary' && n.years ? ukYears(n.years) : (it.note ? trunc(it.note) : 'Відкрий «Ми двоє»');
+    msgs.push({ kind: 'date', title, body, uk: { title: ukTitle, body: ukBody }, link: SITE + '#dates' });
   }
   const tg = dates.find(i => i.kind === 'Together since' && parse(i.date));
   const ms = tg && nextMilestone(parse(tg.date));
   if (ms && [0, 1, 7].includes(ms.days)) {
-    msgs.push({ kind: 'date', title: ms.days === 0 ? `Happy ${ms.title.toLowerCase()}!` : `${when(ms.days)}: ${ms.title}`, body: ms.days === 0 ? 'Open Us two to celebrate' : 'A little milestone is coming', link: SITE + '#dates' });
+    msgs.push({ kind: 'date', title: ms.days === 0 ? `Happy ${ms.title.toLowerCase()}!` : `${when(ms.days)}: ${ms.title}`, body: ms.days === 0 ? 'Open Us two to celebrate' : 'A little milestone is coming', uk: { title: ms.days === 0 ? `Вітаємо: ${ukMs(ms.title).toLowerCase()}!` : `${ukWhen(ms.days)}: ${ukMs(ms.title)}`, body: ms.days === 0 ? 'Відкрий «Ми двоє», щоб відсвяткувати' : 'Скоро маленька річниця' }, link: SITE + '#dates' });
   }
   const jar = (await db.collection('jar').get()).docs.map(d => d.data());
   for (const j of jar) {
     if (j.openedAt || j.kind !== 'On a date' || j.on !== todayStr || !j.by) continue;
-    msgs.push({ except: j.by, kind: 'jar', title: `A note from ${nameOf(j.by)} opens today 🫙`, body: 'Open the love jar in Us two', link: SITE + '#notes' });
+    msgs.push({ except: j.by, kind: 'jar', title: `A note from ${nameOf(j.by)} opens today 🫙`, body: 'Open the love jar in Us two', uk: { title: `Сьогодні відкривається записка від ${nameOf(j.by)} 🫙`, body: 'Відкрий баночку любові в «Ми двоє»' }, link: SITE + '#notes' });
   }
   const plans = (await db.collection('plans').get()).docs.map(d => d.data());
   for (const p of plans) {
     const d = parse(p.date); if (p.done || !d) continue;
     const n = daysTo(d); if (n !== 0 && n !== 1) continue;
-    msgs.push({ kind: 'plan', title: `${when(n)}: ${p.title}`, body: p.place ? trunc(p.place) : 'From your plans', link: SITE + '#plans' });
+    msgs.push({ kind: 'plan', title: `${when(n)}: ${p.title}`, body: p.place ? trunc(p.place) : 'From your plans', uk: { title: `${ukWhen(n)}: ${p.title}`, body: p.place ? trunc(p.place) : 'З ваших планів' }, link: SITE + '#plans' });
   }
 }
 
 // Send.
 const dead = new Set();
-for (const m of msgs) {
-  const to = tokens.filter(t => !m.except || t.uid !== m.except).map(t => t.token).filter(t => !dead.has(t));
+const langOf = uid => (people[uid] && people[uid].lang === 'uk') ? 'uk' : 'en';
+for (const m0 of msgs) for (const lang of ['en', 'uk']) {
+  const m = lang === 'uk' && m0.uk ? { ...m0, ...m0.uk } : m0;
+  const to = tokens.filter(t => (!m.except || t.uid !== m.except) && langOf(t.uid) === lang).map(t => t.token).filter(t => !dead.has(t));
   if (!to.length) continue;
   const res = await fcm.sendEachForMulticast({
     tokens: to,
@@ -119,7 +130,7 @@ for (const m of msgs) {
     const code = r.error && r.error.code;
     if (code === 'messaging/registration-token-not-registered' || code === 'messaging/invalid-registration-token') dead.add(to[i]);
   });
-  console.log(`${m.kind}: "${m.title}" → ${res.successCount}/${to.length}`);
+  console.log(`${m.kind} [${lang}]: "${m.title}" → ${res.successCount}/${to.length}`);
 }
 for (const t of dead) await db.doc('tokens/' + t).delete();
 await metaRef.set({ lastNoteAt, remindedOn, lastRun: Date.now() }, { merge: true });

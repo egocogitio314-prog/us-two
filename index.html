@@ -204,6 +204,7 @@ form .acts{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom));back
 .gate .cats{display:flex;justify-content:center;gap:4px}.gate .cats .ava{width:64px;height:64px;animation:hop 1.2s infinite}.gate .cats .ava+.ava{animation-delay:.3s}
 .out{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:13px;min-height:44px;display:block;margin:0 auto}
 
+html[lang=uk] .top h1{white-space:nowrap}
 /* v6: photo calendar, question of the day, love jar */
 .memseg{margin:-4px 0 14px;width:max-content}
 .seg{display:flex;background:var(--card);border-radius:99px;box-shadow:var(--sh);padding:3px}
@@ -451,7 +452,7 @@ mark{background:var(--gin2);color:inherit;border-radius:4px;padding:0 1px}
   </section>
   <p class="note" id="note"></p>
   <dialog id="jv" aria-label="Note from the love jar"><div id="jvp"></div><button class="add" id="jvc">Close</button></dialog>
-  <div class="foot" id="foot" hidden><button class="ghost" id="meb" hidden>Your profile</button><button class="ghost" id="install" hidden>Install the app</button><button class="ghost" id="notif" hidden>Turn on notifications</button><button class="out" id="out">Sign out</button></div>
+  <div class="foot" id="foot" hidden><button class="ghost" id="meb" hidden>Your profile</button><button class="ghost" id="install" hidden>Install the app</button><button class="ghost" id="notif" hidden>Turn on notifications</button><button class="ghost" data-lang data-u id="langb"></button><button class="out" id="out">Sign out</button></div>
 </main>
 
 
@@ -460,19 +461,146 @@ mark{background:var(--gin2);color:inherit;border-radius:4px;padding:0 1px}
 <dialog id="lb"><div class="lbbar" style="padding-top:calc(12px + env(safe-area-inset-top))"><span id="lbt"></span><button id="lbx" aria-label="Close">Close</button></div><div class="strip" id="strip" tabindex="0"></div><div class="lbbar"><button id="lbp" aria-label="Previous photo">‹</button><span id="lbn"></span><button id="lbnx" aria-label="Next photo">›</button></div></dialog>
 <dialog id="sr" aria-label="Search"><div class="sbox"><input id="sq" type="search" placeholder="Search everything…" aria-label="Search everything" autocomplete="off" enterkeyhint="search"><button class="ghost" id="sx">Close</button></div><div class="sres" id="sres"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<div class="gate" id="gate" hidden><form id="login"><div class="cats"><span class="ava"><svg viewBox="0 0 40 40"><use href="#cb"/></svg></span><span class="ava"><svg viewBox="0 0 40 40"><use href="#cg"/></svg></span></div><h2>Us two</h2><p id="gmsg">Only the two of us can come in.</p><button class="add" type="submit">Sign in with Google</button></form></div>
+<div class="gate" id="gate" hidden><form id="login"><div class="cats"><span class="ava"><svg viewBox="0 0 40 40"><use href="#cb"/></svg></span><span class="ava"><svg viewBox="0 0 40 40"><use href="#cg"/></svg></span></div><h2>Us two</h2><p id="gmsg">Only the two of us can come in.</p><button class="add" type="submit">Sign in with Google</button><button class="ghost" type="button" data-lang data-u style="margin-top:8px"></button></form></div>
 
 <script>
 {
 const $=s=>document.querySelector(s);
+/* ---- language (English / Ukrainian) ---- */
+let LANG=localStorage.getItem('lang')==='uk'?'uk':'en';
+document.documentElement.lang=LANG;
+const LOC=()=>LANG==='uk'?'uk-UA':'en-GB';
+const ukPl=(n,f)=>{n=Math.abs(Number(String(n).replace(/[^\d]/g,''))||0);const a=n%10,b=n%100;return a===1&&b!==11?f[0]:a>=2&&a<=4&&(b<12||b>14)?f[1]:f[2]};
+const UKW={day:['день','дні','днів'],year:['рік','роки','років'],month:['місяць','місяці','місяців'],memory:['спогад','спогади','спогадів'],note:['записка','записки','записок'],picture:['фото','фото','фото'],wish:['бажання','бажання','бажань'],gift:['подарунок отримано','подарунки отримано','подарунків отримано']};
+const ukN=(n,w)=>n+' '+ukPl(n,UKW[w]);
+const UK={
+'Us two':'Ми двоє','Dates':'Дати','Wishes':'Бажання','Plans':'Плани','Memories':'Спогади','Notes':'Записки','Wishlist':'Список бажань','Important dates':'Важливі дати','Love notes':'Любовні записки',
+'+ Add':'+ Додати','Add':'Додати','Close':'Закрити','Cancel':'Скасувати','Save':'Зберегти','Delete':'Видалити','Undo':'Повернути','Edit':'Редагувати','List':'Список','Calendar':'Календар',
+'Connecting':'Підключення','Synced':'Збережено','Offline':'Офлайн','Sync error':'Помилка синхронізації',
+'Sign in with Google':'Увійти через Google','Only the two of us can come in.':'Заходити можемо лише ми двоє.','Sign out':'Вийти','Signed out':'Ви вийшли',
+'Your profile':'Твій профіль','Install the app':'Встановити застосунок','Turn on notifications':'Увімкнути сповіщення','Notifications are on':'Сповіщення увімкнено','Notifications: on':'Сповіщення: увімкнено','Switch to English':'Switch to English','Turn off notifications':'Вимкнути сповіщення',
+'Add your first important date':'Додай першу важливу дату','The next one counts down here.':'Тут буде відлік до наступної.','Add your important dates':'Додай важливі дати',
+'Tonight?':'Що сьогодні?','What do we do tonight?':'Що робимо сьогодні ввечері?','Spin again':'Ще раз','Add a date night, movie or restaurant to your plans first.':'Спершу додай у плани побачення, фільм чи ресторан.',
+'Which cat are you? Pick once, and your cat shows up on everything you add.':'Який ти котик? Обери один раз, і твій котик з’являтиметься на всьому, що ти додаєш.',
+'Black cat':'Чорний котик','Ginger cat':'Рудий котик','Black':'Чорний','Ginger':'Рудий','Your cat':'Твій котик','Your name':'Твоє ім’я',
+'Send note':'Надіслати','Write something sweet…':'Напиши щось миле…','New note':'Нова записка','Love it':'Подобається',
+'Search everything…':'Шукати всюди…','Search everything':'Шукати всюди','Search':'Пошук','Search (press /)':'Пошук (натисни /)','Search dates, wishes, plans, memories and notes.':'Шукай дати, бажання, плани, спогади й записки.','Nothing found.':'Нічого не знайдено.',
+'Previous photo':'Попереднє фото','Next photo':'Наступне фото','Open photos':'Відкрити фото','View picture':'Переглянути фото','Remove photo':'Прибрати фото','+ Add picture':'+ Додати фото','+ Add photos':'+ Додати фото',
+'View':'Вигляд','Note from the love jar':'Записка з баночки любові',
+'All':'Усі','Done':'Виконано','For me':'Для мене','For us':'Для нас','For her':'Для неї','For him':'Для нього','For whom':'Для кого','For a sad day':'Для сумного дня',
+'Anniversary':'Річниця','Birthday':'День народження','Together since':'Разом з','Trip':'Поїздка','Other':'Інше','Milestone':'Віха',
+'Date night':'Побачення','Movie':'Фільм','Restaurant':'Ресторан','To do':'Зробити',
+'Name':'Назва','Date':'Дата','Type':'Тип','Repeats every year':'Повторюється щороку','Note':'Нотатка','What':'Що','Price':'Ціна','Link to the product':'Посилання на товар','Picture (upload, or paste a screenshot)':'Фото (завантаж або встав скриншот)',
+'Plan':'План','Kind':'Вид','When (optional)':'Коли (необов’язково)','Where':'Де','Title':'Назва','Linked to':'Пов’язано з','Story':'Історія','Photos':'Фото','Nothing':'Нічого','Your note':'Твоя записка','Opens':'Відкривається','Open on (for “On a date”)':'Дата відкриття (для «У певний день»)','On a date':'У певний день','On a sad day':'У сумний день',
+'e.g. Our first date':'напр. Наше перше побачення','e.g. Film camera strap':'напр. Ремінець для плівкової камери','e.g. 25 €':'напр. 25 €','e.g. Picnic by the river':'напр. Пікнік біля річки','e.g. Our trip to Lviv':'напр. Наша поїздка до Львова','e.g. Maksym':'напр. Максим',
+'Mark done':'Позначити виконаним','Mark as received':'Позначити отриманим','Delete note':'Видалити записку','Open link':'Відкрити посилання','I’ll get this':'Я це куплю','I’ll get this (secret)':'Я це куплю (таємно)','Not getting it anymore':'Вже не купую',
+'You\'re getting this':'Ти це купуєш','You’re getting this':'Ти це купуєш','Marked: you are getting this':'Позначено: ти це купуєш','Total':'Разом',
+'No dates yet. Add your anniversary, birthdays, and the day you met (type “Together since”).':'Дат ще немає. Додай річницю, дні народження і день, коли ви познайомилися (тип «Разом з»).',
+'No wishes here yet. Add something you would love to get.':'Тут ще немає бажань. Додай те, що хотілося б отримати.','Nothing received yet.':'Ще нічого не отримано.','Nothing ticked off yet.':'Ще нічого не виконано.',
+'No plans yet. Add a date night, a trip or a movie to watch together.':'Планів ще немає. Додай побачення, поїздку чи фільм на вечір.',
+'No memories yet. Add photos from a date, a trip or your film scans.':'Спогадів ще немає. Додай фото з побачення, поїздки чи плівкові скани.','No notes yet. Leave the first one.':'Записок ще немає. Залиш першу.',
+'No memories this month':'Цього місяця спогадів немає','Date or plan':'Дата або план','Tap an empty day to add a memory':'Торкнись порожнього дня, щоб додати спогад','Add a memory':'Додати спогад','Previous month':'Попередній місяць','Next month':'Наступний місяць',
+'Mon':'Пн','Tue':'Вт','Wed':'Ср','Thu':'Чт','Fri':'Пт','Sat':'Сб','Sun':'Нд',
+'This or that · today':'Те чи інше · сьогодні','It’s a match! 💞':'Збіг! 💞','Opposites attract 😼🐶':'Протилежності притягуються 😼🐶','Pick one. Your answer stays hidden until you’ve both picked.':'Обери одне. Відповідь буде прихована, доки ви обоє не оберете.',
+'Love jar':'Баночка любові','A note is ready to open!':'Записка готова до відкриття!','Open it 💌':'Відкрити 💌','I’m having a sad day':'У мене сумний день','+ Put a note in':'+ Покласти записку',
+'Leave notes for each other that open on a chosen day, or on a sad day.':'Залишайте одне одному записки, які відкриються в обраний день або в сумний день.','Pick the day it opens':'Обери день відкриття',
+'Installed. Open Us two from your home screen.':'Встановлено. Відкривай «Ми двоє» з головного екрана.','In Safari, tap Share, then “Add to Home Screen”.':'У Safari натисни «Поділитися», потім «На початковий екран».',
+'On iPhone, add the app to your Home Screen first, then turn notifications on there.':'На iPhone спершу додай застосунок на початковий екран, а потім увімкни сповіщення там.','This browser can’t show notifications.':'Цей браузер не показує сповіщення.',
+'Notifications are blocked. Allow them in the browser settings.':'Сповіщення заблоковані. Дозволь їх у налаштуваннях браузера.','Notifications are on for this device':'Сповіщення на цьому пристрої увімкнено','Notifications are off for this device':'Сповіщення на цьому пристрої вимкнено',
+'Wait a moment, photos are still uploading.':'Зачекай, фото ще завантажуються.','Photo uploads need edit access to this page.':'Для завантаження фото потрібен доступ до редагування.','This picture is too large.':'Це фото завелике.','Upload failed':'Не вдалося завантажити',
+'This Google account is not on the list for this app. Sign out and use the other account.':'Цього Google-акаунта немає у списку. Вийди й увійди іншим акаунтом.','The app is not set up yet: fill in config.js.':'Застосунок ще не налаштовано: заповни config.js.',
+'Could not get a notification token.':'Не вдалося отримати токен сповіщень.','my love':'моє кохання','your love':'твоє кохання','your black cat':'твого чорного котика','your ginger cat':'твого рудого котика',
+'love note':'записка','plan':'план','Half a year together':'Пів року разом','Today':'Сьогодні',
+'A black cat and a ginger cat sitting together, a dog peeking in':'Чорний і рудий котики сидять разом, а песик визирає',
+'Cats':'Котики','Dogs':'Песики','Sunrise':'Світанок','Sunset':'Захід сонця','Mountains':'Гори','Sea':'Море','Coffee':'Кава','Tea':'Чай','Film':'Плівка','Digital':'Цифра','Pizza':'Піца','Sushi':'Суші','Summer':'Літо','Winter':'Зима','Movie night in':'Кіно вдома','Dinner out':'Вечеря в ресторані','Sweet':'Солодке','Salty':'Солоне','Books':'Книжки','Movies':'Фільми','City trip':'Поїздка в місто','Nature trip':'Поїздка на природу','Breakfast in bed':'Сніданок у ліжко','Late-night snack':'Нічний перекус','Rain sounds':'Звук дощу','Fireplace crackle':'Тріск каміна','Early bird':'Жайворонок','Night owl':'Сова','Road trip':'Подорож авто','Flight':'Переліт','Pancakes':'Млинці','Waffles':'Вафлі','Black and white':'Чорно-білі фото','Colour photos':'Кольорові фото','Comedy':'Комедія','Horror':'Жахи','Hugs':'Обійми','Kisses':'Поцілунки','Plan everything':'Все планувати','Go with the flow':'Плисти за течією','Lviv':'Львів','Odesa':'Одеса','Borscht':'Борщ','Varenyky':'Вареники','Board games':'Настільні ігри','Video games':'Відеоігри','Chocolate':'Шоколад','Ice cream':'Морозиво','Beach':'Пляж','Pool':'Басейн','Handwritten letter':'Лист від руки','Surprise gift':'Подарунок-сюрприз','Stay up late':'Довго не спати','Sleep in':'Довго спати','Cook together':'Готувати разом','Order in':'Замовити доставку','Snow day':'Сніжний день','Sunny day':'Сонячний день','Stars':'Зорі','City lights':'Вогні міста','Concert':'Концерт','Museum':'Музей','Cosy socks':'Теплі шкарпетки','Bare feet':'Босоніж','Spicy':'Гостре','Mild':'Неостре','Camping':'Намет','Hotel':'Готель','Morning walk':'Ранкова прогулянка','Evening walk':'Вечірня прогулянка','Cake':'Торт','Cookies':'Печиво','Text':'Писати','Call':'Дзвонити','Dance':'Танцювати','Sing':'Співати','Vintage':'Вінтаж','Modern':'Сучасне','Picnic':'Пікнік','Café':'Кав’ярня','Puzzle':'Пазл','Crossword':'Кросворд','Strawberry':'Полуниця','Banana':'Банан','Train':'Потяг','Car':'Авто','Big party':'Велика вечірка','Just us two':'Лише ми двоє','Autumn leaves':'Осіннє листя','Spring flowers':'Весняні квіти','Popcorn':'Попкорн','Nachos':'Начос','Photo album':'Фотоальбом','Video diary':'Відеощоденник','Lake':'Озеро','River':'Річка','Wine':'Вино','Hot chocolate':'Гарячий шоколад','Mornings':'Ранки','Evenings':'Вечори','Bike ride':'Велопрогулянка','Long walk':'Довга прогулянка','Old songs':'Старі пісні','New songs':'Нові пісні','Window seat':'Біля вікна','Aisle seat':'Біля проходу','Cuddle a puppy':'Обійняти цуценя','Cuddle a kitten':'Обійняти кошеня','Sunflowers':'Соняшники','Roses':'Троянди','Cinema':'Кінотеатр','Theatre':'Театр','Croissant':'Круасан','Cinnamon roll':'Синабон','Fireworks':'Феєрверк','Northern lights':'Північне сяйво','Surprise date':'Побачення-сюрприз','Planned date':'Сплановане побачення'};
+const L=s=>LANG==='uk'&&UK[s]!=null?UK[s]:s;
+const FORMN={date:'дата',wish:'бажання',plan:'план',memory:'спогад',profile:'профіль','note for the jar':'записка в баночку'};
+const DELN={Date:'Дату',Wish:'Бажання',Plan:'План',Memory:'Спогад',Note:'Записку',Item:'Запис'};
+function msTitle(s){let m;
+  if((m=/^(\d+) days together$/i.exec(s)))return ukN(m[1],'day')+' разом';
+  if(/^half a year together$/i.test(s))return 'Пів року разом';
+  if((m=/^(\d+) years? together$/i.exec(s)))return ukN(m[1],'year')+' разом';
+  return null}
+const RULES=[
+ [/^(\d[\d,  ]*) days? until (.+)$/,(_,n,t)=>`${n} ${ukPl(n,UKW.day)} до «${t}»`],
+ [/^days? until (.+)$/,(_,t)=>`до «${t}»`],
+ [/^Today: (.+)$/,(_,t)=>'Сьогодні: '+t],
+ [/^Happy birthday! (.+)$/,(_,t)=>'З днем народження! '+t],
+ [/^Happy anniversary! (.+)$/,(_,t)=>'З річницею! '+t],
+ [/^Happy (.+)!$/,(_,t)=>{const x=msTitle(t);return x?'Вітаємо: '+x.toLowerCase()+'!':null}],
+ [/^(\d+ days together|half a year together|\d+ years? together)$/i,(_,t)=>msTitle(t)],
+ [/^Together ([\d,  ]+) days$/,(_,n)=>`Разом ${n} ${ukPl(n,UKW.day)}`],
+ [/^Since (.+)$/,(_,d)=>'з '+d],
+ [/^turns (\d+)$/,(_,n)=>'виповнюється '+n],
+ [/^(\d+) years? ago today$/,(_,n)=>`Рівно ${ukN(n,'year')} тому`],
+ [/^(\d+) (wish|wishes)$/,(_,n)=>ukN(n,'wish')],
+ [/^(\d+) gifts? received$/,(_,n)=>ukN(n,'gift')],
+ [/^(\d+) (days?|years?|months?|memor(?:y|ies|ys)|notes?|pictures?)$/,(_,n,w)=>ukN(n,{d:'day',y:'year',mo:'month',me:'memory',n:'note',p:'picture'}[w.startsWith('mo')?'mo':w.startsWith('me')?'me':w[0]])],
+ [/^For (.+)$/,(_,n)=>'Для '+n],
+ [/^from (.+)$/,(_,n)=>'від '+n],
+ [/^for (.+)$/,(_,d)=>'на '+d],
+ [/^You: (.+)$/,(_,n)=>'Ти: '+n],
+ [/^(.+) is getting this$/,(_,n)=>n+' купує це'],
+ [/^Secret saved: (.+) won’t see it$/,(_,n)=>`Таємницю збережено: ${n} не побачить`],
+ [/^Waiting for (.+)\. Answers show once you’ve both picked\.$/,(_,n)=>`Чекаємо на ${n}. Відповіді з’являться, коли ви обоє оберете.`],
+ [/^(.+) has answered\. Your turn!$/,(_,n)=>`${n} вже відповідає. Твоя черга!`],
+ [/^You’ve matched (\d+) of (\D*?)(\d+)\D*$/,(_,a,x,b)=>`Збігів: ${a} з ${b}`],
+ [/^(.+) are ready to open!$/,(_,n)=>n+' готові до відкриття!'],
+ [/^(.+?) from (.+) (?:is|are) waiting\.(?: Next one opens on (.+)\.)?$/,(_,n,p,d)=>`${n} від ${p} чекають.${d?' Наступна відкриється '+d+'.':''}`],
+ [/^Leave notes for (.+) that open on a chosen day, or on a sad day\.$/,(_,n)=>`Залиш записки для ${n}, які відкриються в обраний день або в сумний день.`],
+ [/^Opened notes \((\d+)\)$/,(_,n)=>`Відкриті записки (${n})`],
+ [/^Your notes in the jar \((\d+)\)$/,(_,n)=>`Твої записки в баночці (${n})`],
+ [/^Opened (.+)$/,(_,d)=>'Відкрито '+d],
+ [/^Opens on (.+)$/,(_,d)=>'Відкриється '+d],
+ [/^(Date|Wish|Plan|Memory|Note|Item) deleted$/,(_,w)=>DELN[w]+' видалено'],
+ [/^(New|Edit) (date|wish|plan|memory|profile|note for the jar)$/,(_,a,w)=>(a==='New'?(w==='date'||w==='note for the jar'?'Нова ':w==='wish'?'Нове ':'Новий '):'Редагувати: ')+FORMN[w]],
+ [/^Uploading (\d+) of (\d+)…$/,(_,a,b)=>`Завантаження ${a} з ${b}…`],
+ [/^(.+) added\. Tap Save to keep (?:it|them)\.$/,(_,n)=>`${n} додано. Натисни «Зберегти», щоб залишити.`],
+ [/^New love note from (.+)$/,(_,n)=>'Нова записка від '+(UK[n]||n)],
+ [/^Could not (save|delete|load|sign in): (.+)$/,(_,w,e)=>({save:'Не вдалося зберегти',delete:'Не вдалося видалити',load:'Не вдалося завантажити','sign in':'Не вдалося увійти'}[w])+': '+e],
+];
+function trCore(c,deep){
+  if(UK[c]!=null)return UK[c];
+  if(!deep&&c.includes('·')){const ps=c.split('·').map(p=>p.trim());return ps.map(p=>p&&/[A-Za-z]/.test(p)?(trCore(p,1)??p):p).join(' · ').trim()}
+  for(const [re,f] of RULES){const m=re.exec(c);if(m){const r=f(...m);if(r!=null)return r}}
+  return null;
+}
+function trStr(s){
+  const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s);if(!m[2]||!/[A-Za-z]/.test(m[2]))return s;
+  const t=trCore(m[2]);return t==null?s:m[1]+t+m[3];
+}
+const TSKIP='.t:not(.ms .t),[data-u],.otd b,.nt p,.jl p,#jvp p,.sres b,#lbt,textarea,script,style,input,[data-u]';
+const TATTR=['placeholder','aria-label','title'];
+function trNode(n){
+  if(LANG!=='uk')return;
+  if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest(TSKIP))return;const v=trStr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
+  if(n.nodeType!==1||n.closest(TSKIP.replace(',textarea','').replace(',input','')))return;
+  const els=[n,...n.querySelectorAll('[placeholder],[aria-label],[title]')];
+  for(const e of els)for(const a of TATTR)if(e.hasAttribute&&e.hasAttribute(a)&&!e.closest('.cd')){const v=e.getAttribute(a),t=trStr(v);if(t!==v)e.setAttribute(a,t)}
+  const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;while((x=w.nextNode()))trNode(x);
+}
+if(LANG==='uk'){
+  new MutationObserver(ms=>{for(const m of ms){
+    if(m.type==='characterData')trNode(m.target);
+    else if(m.type==='attributes'){const e=m.target,v=e.getAttribute(m.attributeName);if(v&&!e.closest(TSKIP)){const t=trStr(v);if(t!==v)e.setAttribute(m.attributeName,t)}}
+    else m.addedNodes.forEach(trNode);
+  }}).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TATTR});
+  trNode(document.body);
+}
+function setLang(l){
+  if(l!=='uk'&&l!=='en')return;
+  localStorage.setItem('lang',l);
+  if(l!==LANG)location.reload();
+}
+
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
 const DAY=864e5;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
-const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const fmt=d=>d.toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'numeric'}).replace(/\s?р\.$/,'');
+const plural=(n,w)=>LANG==='uk'&&UKW[w]?ukN(n,w):n+' '+w+(n===1?'':'s');
 const SLEEP='<svg viewBox="0 0 140 70"><use href="#sleep"/></svg>';
 const urls={};
 const PIX='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
@@ -594,7 +722,7 @@ function renderHero(){
   if(party.length&&ready)celebrate(party);
   if(h){
     if(h.n.days===0){$('#heroN').textContent='♥';shown=null}else countTo($('#heroN'),h.n.days);
-    $('#heroL').textContent=h.n.days===0?(CELEB.includes(h.i.kind)?partyText(h):'Today: '+h.i.title):(h.n.days===1?'day until ':'days until ')+h.i.title;
+    $('#heroL').textContent=h.n.days===0?(CELEB.includes(h.i.kind)?partyText(h):'Today: '+h.i.title):(LANG==='uk'?ukPl(h.n.days,UKW.day)+' до «'+h.i.title+'»':(h.n.days===1?'day until ':'days until ')+h.i.title);
     $('#heroS').textContent=fmt(h.n.at)+(h.n.years>0&&h.i.kind==='Birthday'?' · turns '+h.n.years:h.n.years>0&&h.i.kind==='Anniversary'?' · '+plural(h.n.years,'year'):'');
   }else{
     $('#heroN').textContent='♥';shown=null;$('#heroL').textContent='Add your first important date';
@@ -602,9 +730,9 @@ function renderHero(){
   }
   const cats=[...state.people.values()].map(p=>p.cat).filter(c=>c==='black'||c==='ginger');
   const mc=`<span class="avas">${(cats.length?cats:['black','ginger']).map(ava).join('')}</span>`;
-  $('#minibar').innerHTML=h?(h.n.days===0?`${mc}<span>${esc(CELEB.includes(h.i.kind)?partyText(h):'Today: '+h.i.title)}</span>`:`${mc}<b>${h.n.days}</b><span>${h.n.days===1?'day':'days'} until ${esc(h.i.title)}</span>`):`${mc}<span>Add your important dates</span>`;
+  $('#minibar').innerHTML=h?(h.n.days===0?`${mc}<span>${esc(CELEB.includes(h.i.kind)?partyText(h):'Today: '+h.i.title)}</span>`:`${mc}<b>${h.n.days}</b><span>${LANG==='uk'?ukPl(h.n.days,UKW.day)+' до «'+esc(h.i.title)+'»':(h.n.days===1?'day':'days')+' until '+esc(h.i.title)}</span>`):`${mc}<span>Add your important dates</span>`;
   const tg=[...state.dates.values()].find(i=>i.kind==='Together since'&&parse(i.date));
-  const html=tg?(s=>`<span class="pill">Together ${s.days.toLocaleString('en')} days</span><span class="pill" style="animation-delay:.1s">${s.y?plural(s.y,'year')+' ':''}${plural(s.m,'month')}</span>`)(since(parse(tg.date))):'';
+  const html=tg?(s=>`<span class="pill">Together ${s.days.toLocaleString(LOC())} days</span><span class="pill" style="animation-delay:.1s">${s.y?plural(s.y,'year')+' ':''}${plural(s.m,'month')}</span>`)(since(parse(tg.date))):'';
   if($('#together').innerHTML!==html)$('#together').innerHTML=html;
 }
 function renderOtd(){
@@ -620,15 +748,16 @@ function renderDates(){
   const ms=nextMilestone();
   const rows=[...state.dates.values()].map(i=>({i,n:nextOf(i)}))
     .sort((a,b)=>{const k=x=>x.i.kind==='Together since'?-1:x.n?(x.n.days<0?1e6-x.n.days:x.n.days):2e6;return k(a)-k(b)});
-  const msRow=ms?`<li class="ms${ms.n.days<=7?' soon':''}"><div class="n"><b>${ms.n.days===0?'♥':ms.n.days}</b><small>${ms.n.days===0?'today':ms.n.days===1?'day':'days'}</small></div><div class="body"><span class="t">${esc(ms.i.title)}</span><span class="m">Milestone · ${fmt(ms.n.at)}</span></div></li>`:'';
+  const msRow=ms?`<li class="ms${ms.n.days<=7?' soon':''}"><div class="n"><b>${ms.n.days===0?'♥':ms.n.days}</b><small>${ms.n.days===0?(LANG==='uk'?'сьогодні':'today'):LANG==='uk'?ukPl(ms.n.days,UKW.day):ms.n.days===1?'day':'days'}</small></div><div class="body"><span class="t">${esc(ms.i.title)}</span><span class="m">Milestone · ${fmt(ms.n.at)}</span></div></li>`:'';
   $('#l-dates').innerHTML=rows.length?rows.map(({i,n},ix)=>{
     let num='',sm='';
-    if(i.kind==='Together since'&&parse(i.date)){num=since(parse(i.date)).days.toLocaleString('en');sm='days'}
+    if(i.kind==='Together since'&&parse(i.date)){num=since(parse(i.date)).days.toLocaleString(LOC());sm='days'}
     else if(n){num=n.days<0?Math.abs(n.days):(n.days===0?'♥':n.days);sm=n.days<0?'days ago':(n.days===0?'today':(n.days===1?'day':'days'))}
+    if(LANG==='uk'&&sm){const k=String(num).replace(/\D/g,'');sm=sm==='today'?'сьогодні':sm==='days ago'?ukPl(k,UKW.day)+' тому':ukPl(k,UKW.day)}
     const ts=i.kind==='Together since';
     const meta=[ts?'Since '+(parse(i.date)?fmt(parse(i.date)):''):esc(i.kind),!ts&&n?fmt(n.at):'',!ts&&n&&n.years>0&&(i.kind==='Birthday'||i.kind==='Anniversary')?(i.kind==='Birthday'?'turns '+n.years:plural(n.years,'year')):''].filter(Boolean).join(' · ');
     const cls=n&&n.days<0?'done':(n&&n.days<=7&&i.kind!=='Together since'?'soon':'');
-    return `<li class="${cls}" style="--i:${ix}" data-sw="dates" data-id="${esc(i.id)}"><div class="n"><b class="${String(num).length>3?'long':''}">${num}</b><small>${sm}</small></div><button class="body" data-edit="dates" data-id="${esc(i.id)}"><span class="t">${esc(i.title)}</span><span class="m">${meta}${who(i)}</span>${i.note?`<span class="m">${esc(i.note)}</span>`:''}</button><button class="trash" data-trash="dates" data-id="${esc(i.id)}" aria-label="Delete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>`+(i.kind==='Together since'?msRow:'')}).join('')
+    return `<li class="${cls}" style="--i:${ix}" data-sw="dates" data-id="${esc(i.id)}"><div class="n"><b class="${String(num).length>3?'long':''}">${num}</b><small>${sm}</small></div><button class="body" data-edit="dates" data-id="${esc(i.id)}"><span class="t">${esc(i.title)}</span><span class="m">${meta}${who(i)}</span>${i.note?`<span class="m" data-u>${esc(i.note)}</span>`:''}</button><button class="trash" data-trash="dates" data-id="${esc(i.id)}" aria-label="Delete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>`+(i.kind==='Together since'?msRow:'')}).join('')
     :`<li class="empty">${SLEEP}<span>No dates yet. Add your anniversary, birthdays, and the day you met (type “Together since”).</span></li>`;
 }
 function renderList(t){
@@ -645,7 +774,7 @@ function renderList(t){
     const link=/^https:\/\//i.test(i.link||'')?`<a class="link" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${shop?'Open on '+esc(shop):'Open link'} →</a>`:'';
     const ph=Array.isArray(i.photos)?i.photos:[];
     const pic=ph.length?`<button class="wimg" data-lb="${esc(i.id)}" data-lbt="${t}" aria-label="View picture"><img src="${blob(ph[0])}" alt="" loading="lazy"></button>`:'';
-    return `<li class="${i.done?'done':''}" style="--i:${ix}" data-sw="${t}" data-id="${esc(i.id)}"><button class="tick" data-tick="${t}" data-id="${esc(i.id)}" aria-pressed="${!!i.done}" aria-label="Mark done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></button>${pic}<div style="flex:1"><button class="body" data-edit="${t}" data-id="${esc(i.id)}" style="width:100%"><span class="t">${esc(i.title)}</span><span class="m">${meta}${who(i)}</span>${i.note?`<span class="m">${esc(i.note)}</span>`:''}</button>${link}</div><button class="trash" data-trash="${t}" data-id="${esc(i.id)}" aria-label="Delete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>`}).join('')
+    return `<li class="${i.done?'done':''}" style="--i:${ix}" data-sw="${t}" data-id="${esc(i.id)}"><button class="tick" data-tick="${t}" data-id="${esc(i.id)}" aria-pressed="${!!i.done}" aria-label="Mark done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></button>${pic}<div style="flex:1"><button class="body" data-edit="${t}" data-id="${esc(i.id)}" style="width:100%"><span class="t">${esc(i.title)}</span><span class="m">${meta}${who(i)}</span>${i.note?`<span class="m" data-u>${esc(i.note)}</span>`:''}</button>${link}</div><button class="trash" data-trash="${t}" data-id="${esc(i.id)}" aria-label="Delete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>`}).join('')
     :`<li class="empty">${SLEEP}<span>${filt[t]==='Done'?'Nothing ticked off yet.':t==='wishes'?'No wishes here yet. Add something you would love to get.':'No plans yet. Add a date night, a trip or a movie to watch together.'}</span></li>`;
 }
 function renderWishes(){
@@ -672,7 +801,7 @@ function renderWishes(){
     const canGift=f!==me&&!i.done&&(!i.gift||i.gift===me);
     const giftBtn=canGift?`<button class="giftbtn" data-gift="${esc(i.id)}" aria-pressed="${i.gift===me}" aria-label="${i.gift===me?'Not getting it anymore':'I’ll get this'}" title="${i.gift===me?'Not getting it anymore':'I’ll get this (secret)'}">${GIFT}</button>`:'';
     const meta=`${forAvas(f)}${forLabel(f)}${i.price?` · <span class="price">${esc(i.price)}</span>`:''}`;
-    return `<li class="${i.done?'done':''}" style="--i:${ix}" data-sw="wishes" data-id="${esc(i.id)}"><button class="tick" data-tick="wishes" data-id="${esc(i.id)}" aria-pressed="${!!i.done}" aria-label="Mark as received"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></button>${pic}<div style="flex:1"><button class="body" data-edit="wishes" data-id="${esc(i.id)}" style="width:100%"><span class="t">${esc(i.title)}</span><span class="m">${meta}</span>${i.note?`<span class="m">${esc(i.note)}</span>`:''}</button>${badge}${link}</div><div class="side">${giftBtn}<button class="trash" data-trash="${t}" data-id="${esc(i.id)}" aria-label="Delete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></li>`}).join('')
+    return `<li class="${i.done?'done':''}" style="--i:${ix}" data-sw="wishes" data-id="${esc(i.id)}"><button class="tick" data-tick="wishes" data-id="${esc(i.id)}" aria-pressed="${!!i.done}" aria-label="Mark as received"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></button>${pic}<div style="flex:1"><button class="body" data-edit="wishes" data-id="${esc(i.id)}" style="width:100%"><span class="t">${esc(i.title)}</span><span class="m">${meta}</span>${i.note?`<span class="m" data-u>${esc(i.note)}</span>`:''}</button>${badge}${link}</div><div class="side">${giftBtn}<button class="trash" data-trash="${t}" data-id="${esc(i.id)}" aria-label="Delete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></li>`}).join('')
     :`<li class="empty">${SLEEP}<span>${F==='Done'?'Nothing received yet.':'No wishes here yet. Add something you would love to get.'}</span></li>`;
 }
 function linkTitle(v){
@@ -693,7 +822,7 @@ function renderNotes(){
   $('#l-notes').innerHTML=rows.length?rows.map((i,ix)=>{
     const likes=Array.isArray(i.likes)?i.likes:[],mine=me&&likes.includes(me);
     const rot=((i.id.charCodeAt(0)+i.id.charCodeAt(1))%7-3)*.7;
-    const when=new Date(i.at||0).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    const when=new Date(i.at||0).toLocaleDateString(LOC(),{day:'numeric',month:'short'});
     return `<div class="nt${freshNotes.has(i.id)?' new':''}" style="--i:${ix};--rot:${rot}deg;background:${NCOL[Math.abs(Number(i.color)|0)%NCOL.length]}"><p>${esc(i.text)}</p><div class="ft">${ava(catOf(i.by))}<span class="when">${when}</span><button class="lk" data-like="${esc(i.id)}" aria-pressed="${!!mine}" aria-label="Love it">♥${likes.length?' '+likes.length:''}</button>${i.by===me||!i.by?`<button data-delnote="${esc(i.id)}" aria-label="Delete note">×</button>`:''}</div></div>`}).join('')
     :`<div class="empty" style="grid-column:1/-1">${SLEEP}<span>No notes yet. Leave the first one.</span></div>`;
   freshNotes.clear();
@@ -709,6 +838,7 @@ async function signUrls(){
   if(got){renderWishes();renderMemories()}
 }
 async function render(){
+  {const p=me&&state.people.get(me);if(p&&(p.lang==='uk'||p.lang==='en')&&p.lang!==LANG&&!langSwitching){langSwitching=true;setLang(p.lang)}}
   signUrls().catch(()=>{});
   {const p=state.people.get(me);if(p&&p.name)$('#meb').innerHTML=`${ava(p.cat)} You: ${esc(p.name)}`}
   renderHero();renderDates();renderWishes();renderList('plans');renderMemories();renderCal();renderNotes();renderQ();renderJar();renderWho();if($('#sr').open)runSearch();
@@ -779,7 +909,7 @@ function openForm(t,id,pre){
   const label={dates:'date',wishes:'wish',plans:'plan',memories:'memory',people:'profile',jar:'note for the jar'}[t];
   $('#frm').innerHTML=`<div class="grab"></div><h2><svg viewBox="0 0 24 24" style="color:var(--gin);width:30px"><use href="#pawi"/></svg>${id?'Edit':'New'} ${label}</h2>`+T.fields.map(([k,l,ty,ph,req])=>{
     const v=it[k];
-    if(ty==='select')return `<label>${l}<select name="${k}">${T.kinds.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+    if(ty==='select')return `<label>${l}<select name="${k}">${T.kinds.map(o=>`<option value="${esc(o)}" ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
     if(ty==='cat')return `<label>${l}<select name="${k}">${[['black','Black cat'],['ginger','Ginger cat']].map(([val,txt])=>`<option value="${val}" ${val===v?'selected':''}>${txt}</option>`).join('')}</select></label>`;
     if(ty==='for'){
       const cur=id?wishFor(it):me;const pid=partnerOf(me);
@@ -942,7 +1072,7 @@ function renderCal(){
     cells+=`<button class="cd${ms.length?' hasm':''}${withPh?' ph':''}${key===tk?' today':''}" style="--i:${dd}" data-cday="${key}" ${!ms.length&&future?'disabled':''} aria-label="${dd} ${esc(lab)}" title="${esc(lab)}">${withPh?`<img src="${blob(withPh.photos[0])}" alt="" loading="lazy">`:''}<span class="dn">${dd}</span>${ms.length>1?`<span class="c2">${ms.length}</span>`:''}${evDay[dd]&&!withPh?'<span class="dot"></span>':''}</button>`;
   }
   const n=Object.values(byDay).reduce((a,l)=>a+l.length,0);
-  $('#cal').innerHTML=`<div class="calh"><button data-calnav="-1" aria-label="Previous month">‹</button><div><b>${first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</b><small>${n?plural(n,'memory').replace('memorys','memories'):'No memories this month'}</small></div><button data-calnav="1" aria-label="Next month">›</button></div><div class="calg">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<span class="wd">${w}</span>`).join('')}${cells}</div><div class="calk"><span><i></i>Date or plan</span><span>Tap an empty day to add a memory</span></div>`;
+  $('#cal').innerHTML=`<div class="calh"><button data-calnav="-1" aria-label="Previous month">‹</button><div><b>${(m=>m[0].toUpperCase()+m.slice(1))(first.toLocaleDateString(LOC(),{month:'long',year:'numeric'}))}</b><small>${n?plural(n,'memory').replace('memorys','memories'):'No memories this month'}</small></div><button data-calnav="1" aria-label="Next month">›</button></div><div class="calg">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<span class="wd">${w}</span>`).join('')}${cells}</div><div class="calk"><span><i></i>Date or plan</span><span>Tap an empty day to add a memory</span></div>`;
 }
 
 /* ---- v6: question of the day ---- */
@@ -964,7 +1094,7 @@ function renderQ(){
   else st='Pick one. Your answer stays hidden until you’ve both picked.';
   let tot=0,match=0;
   if(pid){for(const a of state.answers.values())if(a.by===me){const b=state.answers.get(a.date+'_'+pid);if(b){tot++;if(b.a===a.a)match++}}}
-  box.innerHTML=`<div class="qd"><span class="k">This or that · today</span><h3>${esc(q[0])} or ${esc(q[1]).toLowerCase()}?</h3><div class="qopts">${opt(0)}${opt(1)}</div><p class="qst">${st}</p>${tot?`<p class="qst" style="opacity:.75;font-size:13px">You’ve matched ${match} of ${plural(tot,'day')}</p>`:''}</div>`;
+  box.innerHTML=`<div class="qd"><span class="k">This or that · today</span><h3>${esc(L(q[0]))} ${LANG==='uk'?'чи':'or'} ${esc(L(q[1])).toLowerCase()}?</h3><div class="qopts">${opt(0)}${opt(1)}</div><p class="qst">${st}</p>${tot?`<p class="qst" style="opacity:.75;font-size:13px">You’ve matched ${match} of ${plural(tot,'day')}</p>`:''}</div>`;
 }
 
 /* ---- v6: love jar ---- */
@@ -1016,6 +1146,17 @@ document.addEventListener('click',e=>{
     const pool=jo.dataset.jopen==='ready'?inc.filter(i=>i.kind==='On a date'&&i.on&&i.on<=tk).sort((a,b)=>a.on<b.on?-1:1):inc.filter(i=>i.kind!=='On a date');
     const it=jo.dataset.jopen==='ready'?pool[0]:pool[Math.floor(Math.random()*pool.length)];
     if(it)openJar(it);return}
+});
+
+
+/* ---- language switch ---- */
+document.querySelectorAll('[data-lang]').forEach(b=>{b.textContent=LANG==='uk'?'🇬🇧 English':'🇺🇦 Українська';b.setAttribute('aria-label',LANG==='uk'?'Switch to English':'Перейти на українську')});
+let langSwitching=false;
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-lang]');if(!b)return;
+  const l=LANG==='uk'?'en':'uk';langSwitching=true;
+  if(db&&me){try{await Promise.race([db.doc('people/'+me).set({lang:l},{merge:true}),new Promise(r=>setTimeout(r,1500))])}catch(err){}}
+  setLang(l);
 });
 
 /* ---- clicks ---- */
