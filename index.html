@@ -159,6 +159,13 @@ nav a{font-size:11px;padding:6px 1px;min-height:56px}
 .wimg{flex:none;width:76px;height:76px;border-radius:16px;overflow:hidden;border:0;padding:0;background:var(--line);box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .wimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .wimg:active img{transform:scale(1.08)}
+.trash{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:none;color:var(--soft);display:grid;place-items:center;padding:0;transition:background .2s,color .2s,transform .2s}
+.trash:hover{color:#c0392b}
+.trash.sure{background:#c0392b;color:#fff;transform:scale(1.1)}
+.mem{display:grid}.mem .trash{position:absolute;top:12px;right:6px;background:rgba(0,0,0,.55);color:#fff;width:36px;height:36px}
+.mem .trash.sure{background:#c0392b}
+dialog{overflow-y:auto;overscroll-behavior:contain}
+form .acts{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom));background:var(--bg);margin:0 -18px -22px;padding:12px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 /* scene motion */
 .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
 .g2 .eye{animation-delay:1.7s}
@@ -390,7 +397,7 @@ function renderDates(){
     else if(n){num=n.days<0?Math.abs(n.days):(n.days===0?'♥':n.days);sm=n.days<0?'days ago':(n.days===0?'today':(n.days===1?'day':'days'))}
     const meta=[esc(i.kind),n?fmt(n.at):'',n&&n.years>0&&i.kind!=='Together since'?(i.kind==='Birthday'?'turns '+n.years:plural(n.years,'year')):''].filter(Boolean).join(' · ');
     const cls=n&&n.days<0?'done':(n&&n.days<=7&&i.kind!=='Together since'?'soon':'');
-    return `<li class="${cls}" style="--i:${ix}"><div class="n"><b>${num}</b><small>${sm}</small></div><button class="body" data-edit="dates" data-id="${esc(i.id)}"><span class="t">${esc(i.title)}</span><span class="m">${meta}${who(i)}</span>${i.note?`<span class="m">${esc(i.note)}</span>`:''}</button></li>`}).join('')
+    return `<li class="${cls}" style="--i:${ix}"><div class="n"><b>${num}</b><small>${sm}</small></div><button class="body" data-edit="dates" data-id="${esc(i.id)}"><span class="t">${esc(i.title)}</span><span class="m">${meta}${who(i)}</span>${i.note?`<span class="m">${esc(i.note)}</span>`:''}</button><button class="trash" data-trash="dates" data-id="${esc(i.id)}" aria-label="Delete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>`}).join('')
     :`<li class="empty">${SLEEP}<span>No dates yet. Add your anniversary, birthdays, and the day you met (type “Together since”).</span></li>`;
 }
 function renderList(t){
@@ -407,7 +414,7 @@ function renderList(t){
     const link=/^https:\/\//i.test(i.link||'')?`<a class="link" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${shop?'Open on '+esc(shop):'Open link'} →</a>`:'';
     const ph=Array.isArray(i.photos)?i.photos:[];
     const pic=ph.length?`<button class="wimg" data-lb="${esc(i.id)}" data-lbt="${t}" aria-label="View picture"><img src="${blob(ph[0])}" alt="" loading="lazy"></button>`:'';
-    return `<li class="${i.done?'done':''}" style="--i:${ix}"><button class="tick" data-tick="${t}" data-id="${esc(i.id)}" aria-pressed="${!!i.done}" aria-label="Mark done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></button>${pic}<div style="flex:1"><button class="body" data-edit="${t}" data-id="${esc(i.id)}" style="width:100%"><span class="t">${esc(i.title)}</span><span class="m">${meta}${who(i)}</span>${i.note?`<span class="m">${esc(i.note)}</span>`:''}</button>${link}</div></li>`}).join('')
+    return `<li class="${i.done?'done':''}" style="--i:${ix}"><button class="tick" data-tick="${t}" data-id="${esc(i.id)}" aria-pressed="${!!i.done}" aria-label="Mark done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></button>${pic}<div style="flex:1"><button class="body" data-edit="${t}" data-id="${esc(i.id)}" style="width:100%"><span class="t">${esc(i.title)}</span><span class="m">${meta}${who(i)}</span>${i.note?`<span class="m">${esc(i.note)}</span>`:''}</button>${link}</div><button class="trash" data-trash="${t}" data-id="${esc(i.id)}" aria-label="Delete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>`}).join('')
     :`<li class="empty">${SLEEP}<span>${filt[t]==='Done'?'Nothing ticked off yet.':t==='wishes'?'No wishes here yet. Add something you would love to get.':'No plans yet. Add a date night, a trip or a movie to watch together.'}</span></li>`;
 }
 function linkTitle(v){
@@ -418,7 +425,7 @@ function renderMemories(){
   $('#l-memories').innerHTML=rows.length?rows.map((i,ix)=>{
     const ph=Array.isArray(i.photos)?i.photos:[],d=parse(i.date),lt=linkTitle(i.from);
     const meta=[d?fmt(d):'',lt?'from '+esc(lt):''].filter(Boolean).join(' · ');
-    return `<div class="mem" style="--i:${ix}"><button class="ph" data-lb="${esc(i.id)}" aria-label="Open photos">${ph.length?`<img src="${blob(ph[0])}" alt="" loading="lazy">${ph.length>1?`<span class="cnt">${ph.length}</span>`:''}`:ava(catOf(i.by)||'ginger')}</button><button class="body" data-edit="memories" data-id="${esc(i.id)}"><span class="t">${esc(i.title)}</span><span class="m">${meta}${who(i)}</span></button></div>`}).join('')
+    return `<div class="mem" style="--i:${ix}"><button class="ph" data-lb="${esc(i.id)}" aria-label="Open photos">${ph.length?`<img src="${blob(ph[0])}" alt="" loading="lazy">${ph.length>1?`<span class="cnt">${ph.length}</span>`:''}`:ava(catOf(i.by)||'ginger')}</button><button class="body" data-edit="memories" data-id="${esc(i.id)}"><span class="t">${esc(i.title)}</span><span class="m">${meta}${who(i)}</span></button><button class="trash" data-trash="memories" data-id="${esc(i.id)}" aria-label="Delete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`}).join('')
     :`<div class="empty" style="grid-column:1/-1">${SLEEP}<span>No memories yet. Add photos from a date, a trip or your film scans.</span></div>`;
 }
 const NCOL=['#ffd9b0','#ffc4d6','#d6ecff','#e3f7c8','#fff0a8'];
@@ -631,6 +638,14 @@ document.addEventListener('click',async e=>{
   if(lk){const it={...state.notes.get(lk.dataset.like)};const L=new Set(it.likes||[]);const key=me||'anon';
     if(L.has(key))L.delete(key);else{L.add(key);const r=lk.getBoundingClientRect();paws(r.left+r.width/2,r.top+r.height/2)}
     it.likes=[...L];return save('notes',it)}
+  const tr=e.target.closest('[data-trash]');
+  if(tr){
+    if(!tr.dataset.sure){tr.dataset.sure=1;tr.classList.add('sure');tr.setAttribute('aria-label','Tap again to delete');setTimeout(()=>{if(tr.isConnected){delete tr.dataset.sure;tr.classList.remove('sure')}},3000);return}
+    const t=tr.dataset.trash,it=state[t].get(tr.dataset.id);
+    const li=tr.closest('li,.mem');if(li&&!calm){li.style.transition='opacity .25s,transform .25s';li.style.opacity=0;li.style.transform='scale(.9)';await new Promise(r=>setTimeout(r,250))}
+    await remove(t,tr.dataset.id);
+    if(assets&&it&&Array.isArray(it.photos))for(const pid of it.photos)assets.delete(pid).catch(()=>{});
+    return}
   const dn=e.target.closest('[data-delnote]');
   if(dn){if(dn.dataset.sure)return remove('notes',dn.dataset.delnote);dn.dataset.sure=1;dn.textContent='Delete?';return}
   const cat=e.target.closest('[data-cat]');
