@@ -8,6 +8,6 @@ self.APP_CONFIG = {
   appId: "1:424305548905:web:fded8f01c01c609ea94cf8",
   // Fraud Defense (reCAPTCHA Enterprise) web key for App Check (public). Empty = App Check off.
   // Web Push certificate key pair (public "VAPID" key) for notifications. Empty = notifications off.
-  vapidKey: "",
+  vapidKey: "BMdNDwk0AjSvrU82IfKVmsR-vsiTDpJjg-L3UNOmDVJH_CyRWGS1R77p1HCgr8AJ8azckzzlKsAIkoibUJTgnrI",
   recaptchaSiteKey: "6LcD20suAAAAALXsMx9jyl40sUk_16b4COcLXmPX"
 };
